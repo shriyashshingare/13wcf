@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13wcf live demo</title>
+<meta name="description" content="Try 13wcf with a made-up component maker: 13 weeks of cash in rupees, late customers, what-if plans and plan against bank.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5fa,#0d1222);--panel:light-dark(#ffffff,#151b30);--panel2:light-dark(#f0f2f8,#1c2440);
+--line:light-dark(#e3e6ef,#283152);--grid:light-dark(#eceef5,#222a47);--ink:light-dark(#141a33,#eef1fb);--mute:light-dark(#5f6680,#9aa3c2);
+--blue:light-dark(#3b4fd8,#5465ff);--bink:light-dark(#3b4fd8,#aab4ff);--blue2:light-dark(#eef0ff,#232c5c);--teal:light-dark(#0e9f8e,#3fc6b4);--yel:light-dark(#b7791f,#f2c94c);--red:light-dark(#d93a22,#ff6b55);--act:light-dark(#f3f5fb,#192038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(26px,3.2vw,36px);font-weight:700}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+h3{font-size:16px;font-weight:600}
+a{color:var(--bink)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+aside{position:sticky;top:0;height:100vh;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.logo{font:700 20px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:var(--mute);text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500;min-height:40px;display:flex;align-items:center;gap:10px}
+nav a:hover{background:var(--panel2);color:var(--ink)}
+nav a[aria-current]{color:var(--bink);background:var(--blue2);font-weight:600}
+nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+.co{font-size:13px;color:var(--mute);padding:0 8px}
+.co b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1280px;width:100%}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.actions{display:flex;gap:8px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.fig span,.mute{color:var(--mute);font-size:13.5px}
+.fig b{display:block;font:700 clamp(22px,2.4vw,28px)/1.15 "Plus Jakarta Sans",sans-serif;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.good{color:var(--teal)}.warn{color:var(--yel)}.bad{color:var(--red)}
+.lede{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 10px 6px;margin:16px 0}
+.chartbox h3{padding:0 10px 6px}
+svg text{font:12.5px "Inter",sans-serif;fill:var(--mute)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 12px 10px;font-size:13.5px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+thead th{color:var(--mute);font-weight:500;vertical-align:bottom;font-size:12.5px}
+tr.tot td{font-weight:600;border-top:1px solid var(--ink)}
+tr.sec td{color:var(--mute);font-weight:600;padding-top:16px;font-size:12.5px;border-bottom:0}
+td.act,th.act{background:var(--act)}
+td.breach{color:var(--red);font-weight:600}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 6px 8px}
+button,.btn{font:500 14.5px "Inter",sans-serif;min-height:40px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel2)}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.pri:hover{filter:brightness(1.08)}
+button.danger{background:transparent;color:var(--red);border-color:transparent;padding:8px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,select,textarea{font:16px "Inter",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:42px}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-size:13.5px}
+label{display:grid;gap:5px;font-size:13.5px;color:var(--mute)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue2);color:var(--bink);font-weight:600}
+.chip{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:99px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.chip.guess{background:light-dark(#fff4e0,#3a2e12);color:var(--yel)}
+.chip.ok{background:light-dark(#e3f6f2,#12332e);color:var(--teal)}
+.hbar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+.track{position:relative;height:8px;background:var(--panel2);border-radius:4px}
+.track span{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.track em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.scn{display:grid;gap:10px;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
+.adj{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.sample{font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;display:inline-block;margin:0 0 16px}
+.watch p{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.watch p:last-child{border:0}
+.watch p::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--mute);vertical-align:1px}
+.watch p.bad::before{background:var(--red)}.watch p.warn::before{background:var(--yel)}.watch p.good::before{background:var(--teal)}
+.watch p.bad,.watch p.warn{color:var(--ink)}
+.conn{display:grid;gap:12px;align-content:start}
+.conn .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 15px "Plus Jakarta Sans",sans-serif;color:#fff;flex:none}
+.conn .st{margin-left:auto}
+.conn p{margin:0;font-size:13.5px;color:var(--mute)}
+.conn .row{gap:8px}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.topbar .crumb{font-weight:600;color:var(--mute);margin-right:auto;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;color:var(--ink);min-height:36px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+.hero{background:#1b2559;color:#fff;border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:36px solid rgba(255,255,255,.06)}
+.hero span{color:#b9c2ec;font-size:13.5px}
+.hero .big{font:700 clamp(34px,4vw,46px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero .sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.hero .sub b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.hero .meter{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.hero .meter i{display:block;height:100%;background:#7c8cff}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px}
+.badge.up{background:light-dark(#e3f6f2,#12332e);color:var(--teal)}.badge.down{background:light-dark(#fdeceb,#3a1a17);color:var(--red)}
+.hero .badge.down{background:rgba(255,107,85,.18);color:#ffb3a7}.hero .badge.up{background:rgba(63,198,180,.18);color:#8fe3d6}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:6px}
+.kpi .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi b{font:700 clamp(20px,2.2vw,26px)/1.15 "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
+.kpi svg{width:100%;height:36px}
+.cardhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 10px 8px}
+.cardhd h3{padding:0}
+.g3b{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.list .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.list .it:last-child{border:0}
+.list .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--blue2);color:var(--bink)}
+.list .tx{flex:1}.list .tx small{display:block;color:var(--mute);font-size:12.5px}
+.list .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.donut svg{width:140px;height:140px;flex:none}
+.donut ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:8px;font-size:13.5px;min-width:150px}
+.donut li{display:flex;gap:8px;align-items:center}.donut li i{width:10px;height:10px;border-radius:3px;flex:none}.donut li span{margin-left:auto;font-weight:600}
+.pagehd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pagehd .lede{margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 10px 10px}
+.kpis4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;margin-bottom:16px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:0 10px 12px}
+label.inline{display:flex;align-items:center;gap:8px}
+.legend-dots{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-left:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dot.act{background:var(--act);border:1px solid var(--line)}.dot.fc{background:var(--panel);border:1px solid var(--line)}.dot.br{background:var(--red)}
+.tick{display:inline-block;width:2px;height:12px;background:var(--ink);margin-right:6px;vertical-align:-2px}
+.ftable tbody tr:hover td{background:var(--panel2)}
+.ftable td.neg{color:var(--mute)}
+.ftable tr.end td{font-size:14.5px;font-weight:700;background:var(--blue2)}
+.ftable tr.end td:first-child{background:var(--blue2)}
+.wk{display:inline-block;margin-top:4px;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--panel2);color:var(--mute);font-weight:500}
+.wk.a{background:var(--blue2);color:var(--bink)}
+.scn{border-radius:20px;margin:0;padding:18px}
+.scn .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--panel2);border-radius:12px;padding:12px}
+.scn .res b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.scn .res span{font-size:12.5px;color:var(--mute)}
+.cdot{width:12px;height:12px;border-radius:50%;flex:none}
+.switch{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;cursor:pointer}
+.switch input{appearance:none;width:42px;height:24px;min-height:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;padding:0;border:0;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--blue)}.switch input:checked::after{left:21px}
+.status{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.status.ok{background:light-dark(#e3f6f2,#12332e);color:var(--teal)}.status.slow{background:light-dark(#fff4e0,#3a2e12);color:var(--yel)}.status.late{background:light-dark(#fdeceb,#3a1a17);color:var(--red)}.status.none{background:var(--panel2);color:var(--mute)}
+.who{display:flex;align-items:center;gap:10px}.ini{width:32px;height:32px;border-radius:10px;background:var(--blue2);color:var(--bink);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.g2b{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.steps span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}.steps span.on{background:var(--blue2);color:var(--bink);border-color:transparent;font-weight:600}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;display:grid;justify-items:center;gap:4px;cursor:pointer;background:var(--panel2);text-align:center}
+.drop:hover{border-color:var(--blue)}.drop b{color:var(--bink);font-size:15px}.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.sgroup{display:grid;gap:14px;align-content:start}.sgroup h3{margin-bottom:2px}
+button.dangerbtn{color:var(--red);border-color:var(--red);background:transparent}
+.theme{width:100%}.theme button{flex:1;min-height:34px;padding:4px 8px;font-size:13px}
+table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
+@media(max-width:1000px){.hero-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px;gap:8px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;overflow-x:auto;order:3;flex-basis:100%}nav a{flex:none}.side-foot{margin:0 0 0 auto;display:flex;gap:8px;align-items:center}.theme{width:auto}.co{display:none}}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:7px}.topbar .pill{display:none}.kpi{padding:14px;border-radius:16px}.kpis,.kpis4{gap:10px}}
+@media(prefers-reduced-motion:no-preference){nav a,button{transition:background .15s}}
+.btnlink{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}td button.open{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}td button.open:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#behind{margin-top:16px;padding:18px 20px}#behind table{max-width:640px}</style>
+</head>
+<body>
+<div class="app"><aside>
+  <a class="logo" href="index.html" title="Back to 13wcf.com"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#3b4fd8"/><path d="M5 17c3-4 6-4 9 0s6 4 9 0 2-2 3-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>13wcf</a>
+  <nav id="nav"><a href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</a><a href="#forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>13-week forecast</a><a href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>Scenarios</a><a href="#customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a4 4 0 0 0 0-8M22 21a7 7 0 0 0-5-6.7"/></svg>Customers</a><a href="#variance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Plan vs actual</a><a href="#planned"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Planned items</a><a href="#connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Connections</a><a href="#import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Import CSV</a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></nav>
+  <div class="side-foot"><span class="seg theme" id="theme" role="group" aria-label="Theme"><button data-v="light" title="Light">Light</button><button data-v="dark" title="Dark">Dark</button><button data-v="" title="Follow system">Auto</button></span><div class="co"><b id="coname">Sample Components</b><span id="syncinfo">Sample data</span></div>
+  <div class="actions"><button id="undo" title="Undo last change">Undo</button><button id="save" hidden>Save</button><a class="btnlink" href="index.html">Back to website</a></div></div>
+</aside>
+<main>
+<div class="topbar"><span class="crumb" id="crumb">Dashboard</span><span class="pill" id="rangepill"></span><span class="pill" id="basispill"></span><span class="avatar" id="avatar" title="Company"></span></div>
+<p class="sample" id="samplenote">Sample data for a made-up component maker. Import your own bills on the Connections page: they stay in this browser and are not sent to us.</p>
+
+<section id="v-dashboard">
+  <h1 id="headline">Cash forecast</h1>
+  <p class="lede" id="sub"></p>
+  <div class="hero-row">
+    <div class="hero" id="hero"></div>
+    <div class="kpis" id="figs"></div>
+  </div>
+  <div class="chartbox">
+    <div class="cardhd"><h3 id="charttitle">Cash balance</h3><span class="seg" id="charttab"><button data-v="bal" aria-pressed="true">Balance</button><button data-v="flow" aria-pressed="false">In vs out</button></span></div>
+    <svg id="chart" width="100%" height="320" role="img" aria-label="Cash by week"></svg><div class="legend" id="legend"></div>
+  </div>
+  <div class="grid g3b">
+    <div class="panel"><h3>Where cash goes</h3><div id="donut"></div></div>
+    <div class="panel"><h3>Upcoming payments</h3><div id="upcoming" class="list"></div></div>
+    <div class="panel"><h3>Needs attention</h3><div id="watch" class="watch" style="margin-top:6px"></div></div>
+  </div>
+</section>
+
+<section id="v-forecast" hidden>
+  <div class="pagehd"><div><h1>13-week cash forecast</h1><p class="lede">Shaded weeks are closed bank actuals. The rest is forecast, with collections timed on each customer's real days to pay unless you switch to invoice terms.</p></div>
+    <div class="actions"><button id="copycsv">Copy CSV</button><button id="dlcsv" class="pri">Download CSV</button></div></div>
+  <div class="kpis4" id="fstats"></div>
+  <div class="card">
+    <div class="toolbar">
+      <span class="seg" id="basis" role="group" aria-label="Collections timing"><button data-v="actual">Actual days to pay</button><button data-v="nominal">Invoice terms</button></span>
+      <label class="inline">Scenario<select id="fscn"></select></label>
+      <span class="legend-dots"><span><i class="dot act"></i>Actual</span><span><i class="dot fc"></i>Forecast</span><span><i class="dot br"></i>Below minimum</span></span>
+    </div>
+    <div class="scroll"><table id="ftable" class="ftable"></table></div>
+  </div>
+  <div class="card" id="behind" hidden aria-live="polite"></div>
+  <p class="note">Click any underlined number to see the bills behind it. Bank limit draws appear only when auto-draw is on in Settings. Interest uses the drawn balance at the start of the forecast.</p>
+</section>
+
+<section id="v-scenarios" hidden>
+  <div class="pagehd"><div><h1>Scenarios</h1><p class="lede">Each scenario starts from the base forecast and layers changes on top. Switch on the ones to compare on the dashboard.</p></div>
+    <div class="actions"><button id="addscn" class="pri">+ New scenario</button></div></div>
+  <div class="card">
+    <div class="cardhd"><h3>Ending cash, base vs scenarios</h3></div>
+    <svg id="chart2" width="100%" height="300" role="img" aria-label="Scenario comparison"></svg><div class="legend" id="legend2"></div>
+  </div>
+  <div class="grid g2" id="scnlist" style="margin-top:16px"></div>
+  <div class="card" style="margin-top:16px"><div class="cardhd"><h3>Side by side</h3></div><div class="scroll"><table id="scntable"></table></div></div>
+</section>
+
+<section id="v-customers" hidden>
+  <div class="pagehd"><div><h1>Customers</h1><p class="lede">Ranked by the cash they bring in over the next 13 weeks. Days to pay comes from the last 12 months of paid invoices; you can override it.</p></div></div>
+  <div class="kpis4" id="cstats"></div>
+  <div class="card"><div class="cardhd"><h3>How long each customer really takes</h3><span class="legend-dots"><span><i class="dot" style="background:var(--teal)"></i>On terms</span><span><i class="dot" style="background:var(--yel)"></i>6 to 14 days late</span><span><i class="dot" style="background:var(--red)"></i>15+ days late</span><span><i class="tick"></i>Invoice terms</span></span></div><div id="dtpbars"></div></div>
+  <div class="card" style="margin-top:16px"><div class="scroll"><table id="ctable"></table></div></div>
+</section>
+
+<section id="v-variance" hidden>
+  <div class="pagehd"><div><h1>Plan vs actual</h1><p class="lede">How the forecast compared with what the bank shows. Each Monday, enter last week's bank figures and the forecast rolls forward one week.</p></div></div>
+  <div class="kpis4" id="vstats"></div>
+  <div class="card"><div class="cardhd"><h3>Forecast vs bank, recent weeks</h3></div><div class="scroll"><table id="vtable"></table></div></div>
+  <div class="card" style="margin-top:16px">
+    <div class="cardhd"><div><h3 id="closehead">Close the next week</h3><p class="mute" style="margin:4px 0 0">Prefilled with the forecast. Change each line to what actually cleared the bank.</p></div></div>
+    <div class="grid g4" id="closeform" style="margin:8px 10px 14px"></div>
+    <div style="padding:0 10px 10px"><button id="closewk" class="pri">Close week and roll forward</button></div>
+  </div>
+</section>
+
+<section id="v-planned" hidden>
+  <div class="pagehd"><div><h1>Planned items</h1><p class="lede">Cash you expect that isn't in invoices, bills, wages or orders yet: a loan, an asset sale, a big purchase. Negative amounts are money going out.</p></div></div>
+  <div class="kpis4" id="pstats"></div>
+  <div class="grid g2b">
+    <div class="card"><div class="cardhd"><h3>Add an item</h3></div>
+      <div class="grid" id="pform" style="padding:0 10px 10px">
+        <label>Description<input id="p-label" placeholder="New machine"></label>
+        <div class="row"><label style="flex:1">Date<input id="p-date" type="date" value="2027-01-22"></label><label style="flex:1">Amount<input id="p-amt" type="number" step="1000" placeholder="-2500000"></label></div>
+        <button id="padd" class="pri">Add item</button>
+      </div></div>
+    <div class="card"><div class="cardhd"><h3>Scheduled</h3></div><div id="ptable" class="list" style="padding:0 10px"></div></div>
+  </div>
+</section>
+
+<section id="v-connections" hidden>
+  <div class="pagehd"><div><h1>Connections</h1><p class="lede">Bring in open invoices and bills from your accounting system. Drop in the standard export file; columns are matched for you. What you load stays in this browser.</p></div></div>
+  <div class="grid g3" id="conns"></div>
+  <input type="file" id="cfile" accept=".csv,text/csv,text/plain" hidden>
+  <div class="card" id="cresult" style="margin-top:16px;padding:16px 20px" hidden></div>
+</section>
+
+<section id="v-import" hidden>
+  <div class="pagehd"><div><h1>Import CSV</h1><p class="lede">Paste CSV from your accounting system or bank, or pick a file. 13wcf finds the header row and matches the columns.</p></div></div>
+  <div class="steps"><span class="on">1. Choose what it is</span><span>2. Add the file</span><span>3. Check the preview</span><span>4. Import</span></div>
+  <div class="card grid" style="gap:14px;padding:20px">
+    <div class="row">
+      <label>What is it?<select id="itype">
+        <option value="ar">Open customer invoices (AR)</option>
+        <option value="ap">Open bills (AP)</option>
+        <option value="planned">Planned items</option>
+        <option value="history">Paid invoice history (for days to pay)</option>
+      </select></label>
+      <label>Then<select id="imode"><option value="replace">Replace existing</option><option value="append">Add to existing</option></select></label>
+    </div>
+    <label class="drop" for="ifile"><input type="file" id="ifile" accept=".csv,text/csv,text/plain"><b>Choose a CSV file</b><span>or paste it below</span></label>
+    <p class="mute" id="ihelp" style="margin:0"></p>
+    <textarea id="icsv" spellcheck="false" aria-label="CSV text" placeholder="Invoice number,Customer,Invoice date,Due date,Open balance"></textarea>
+    <div class="row"><button id="iprev">Preview</button><button id="iapply" class="pri" disabled>Import</button></div>
+    <div class="scroll" id="ipreview"></div>
+  </div>
+</section>
+
+<section id="v-settings" hidden>
+  <div class="pagehd"><div><h1>Settings</h1><p class="lede">Items marked guess are assumptions, not from your data. Check them.</p></div></div>
+  <div id="sform" class="grid g2"></div>
+  <div class="card" style="margin-top:16px;padding:20px">
+    <h3>Reset</h3>
+    <p class="mute">Go back to the sample company. You can undo this.</p>
+    <button id="reset" class="dangerbtn">Reset to sample data</button>
+  </div>
+</section>
+</main></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="application/json" id="state">null</script>
+<script>
+{
+/* ---------- sample data (made-up company) ---------- */
+const SAMPLE = {
+ "savedAt": 0,
+ "company": "Sample Components",
+ "isSample": true,
+ "sync": {},
+ "start": "2026-12-07",
+ "closed": 2,
+ "beginCash": 7070000,
+ "basis": "actual",
+ "covenant": 4000000,
+ "facility": 20000000,
+ "drawn": 12000000,
+ "rate": 0.1065,
+ "tail": 1200000,
+ "slip": 10,
+ "lag": 7,
+ "apTerms": 30,
+ "autoDraw": false,
+ "cushion": 500000,
+ "drawStep": 500000,
+ "customers": [
+  {
+   "name": "Vehicle maker A",
+   "terms": 45,
+   "tier": "Large",
+   "dtp": 73,
+   "paid": 11
+  },
+  {
+   "name": "Tier-1 customer B",
+   "terms": 45,
+   "tier": "Large",
+   "dtp": 59,
+   "paid": 11
+  },
+  {
+   "name": "Tractor maker C",
+   "terms": 30,
+   "tier": "Named",
+   "dtp": 36,
+   "paid": 11
+  },
+  {
+   "name": "Export customer D",
+   "terms": 60,
+   "tier": "Named",
+   "dtp": 64,
+   "paid": 7
+  },
+  {
+   "name": "Pump maker E",
+   "terms": 30,
+   "tier": "Named",
+   "dtp": null,
+   "paid": 0
+  }
+ ],
+ "ar": [
+  {
+   "id": "VM-208",
+   "customer": "Vehicle maker A",
+   "date": "2026-10-26",
+   "terms": 45,
+   "amount": 10500000,
+   "memo": "October supplies",
+   "exclude": false
+  },
+  {
+   "id": "VM-221",
+   "customer": "Vehicle maker A",
+   "date": "2026-11-29",
+   "terms": 45,
+   "amount": 10500000,
+   "memo": "November supplies",
+   "exclude": false
+  },
+  {
+   "id": "VM-197",
+   "customer": "Vehicle maker A",
+   "date": "2026-08-20",
+   "terms": 45,
+   "amount": 420000,
+   "memo": "Debit note, rate difference",
+   "exclude": true
+  },
+  {
+   "id": "T1-114",
+   "customer": "Tier-1 customer B",
+   "date": "2026-11-05",
+   "terms": 45,
+   "amount": 5500000,
+   "memo": "November supplies",
+   "exclude": false
+  },
+  {
+   "id": "T1-121",
+   "customer": "Tier-1 customer B",
+   "date": "2026-12-05",
+   "terms": 45,
+   "amount": 5500000,
+   "memo": "December supplies",
+   "exclude": false
+  },
+  {
+   "id": "TR-061",
+   "customer": "Tractor maker C",
+   "date": "2026-12-01",
+   "terms": 30,
+   "amount": 2200000,
+   "memo": "December supplies",
+   "exclude": false
+  },
+  {
+   "id": "EX-019",
+   "customer": "Export customer D",
+   "date": "2026-11-12",
+   "terms": 60,
+   "amount": 3000000,
+   "memo": "Shipment 19",
+   "exclude": false
+  },
+  {
+   "id": "EX-020",
+   "customer": "Export customer D",
+   "date": "2026-12-19",
+   "terms": 60,
+   "amount": 3000000,
+   "memo": "Shipment 20",
+   "exclude": false
+  },
+  {
+   "id": "PM-001",
+   "customer": "Pump maker E",
+   "date": "2026-12-08",
+   "terms": 30,
+   "amount": 1200000,
+   "memo": "First order",
+   "exclude": false
+  }
+ ],
+ "contracts": [
+  {
+   "customer": "Tier-1 customer B",
+   "date": "2027-01-05",
+   "amount": 5500000,
+   "terms": 45,
+   "memo": "January supplies"
+  },
+  {
+   "customer": "Tractor maker C",
+   "date": "2026-12-30",
+   "amount": 2200000,
+   "terms": 30,
+   "memo": "January supplies"
+  },
+  {
+   "customer": "Tractor maker C",
+   "date": "2027-01-28",
+   "amount": 2200000,
+   "terms": 30,
+   "memo": "February supplies"
+  },
+  {
+   "customer": "Vehicle maker A",
+   "date": "2026-12-29",
+   "amount": 10500000,
+   "terms": 45,
+   "memo": "December supplies"
+  }
+ ],
+ "payroll": [
+  {
+   "date": "2027-01-07",
+   "label": "Wages and salaries",
+   "amount": 5000000
+  },
+  {
+   "date": "2027-01-15",
+   "label": "PF and ESI",
+   "amount": 600000
+  },
+  {
+   "date": "2027-02-05",
+   "label": "Wages and salaries",
+   "amount": 5000000
+  },
+  {
+   "date": "2027-02-15",
+   "label": "PF and ESI",
+   "amount": 600000
+  },
+  {
+   "date": "2027-03-05",
+   "label": "Wages and salaries",
+   "amount": 5000000
+  }
+ ],
+ "ap": [
+  {
+   "vendor": "Steel supplier",
+   "due": "2026-12-24",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2026-12-31",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-01-07",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-01-14",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-01-21",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-01-28",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-02-04",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-02-11",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-02-18",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-02-25",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Steel supplier",
+   "due": "2027-03-04",
+   "amount": 1700000,
+   "category": "Steel"
+  },
+  {
+   "vendor": "Castings foundry",
+   "due": "2026-12-29",
+   "amount": 2400000,
+   "category": "Castings"
+  },
+  {
+   "vendor": "Castings foundry",
+   "due": "2027-01-12",
+   "amount": 2400000,
+   "category": "Castings"
+  },
+  {
+   "vendor": "Castings foundry",
+   "due": "2027-01-27",
+   "amount": 2400000,
+   "category": "Castings"
+  },
+  {
+   "vendor": "Castings foundry",
+   "due": "2027-02-10",
+   "amount": 2400000,
+   "category": "Castings"
+  },
+  {
+   "vendor": "Castings foundry",
+   "due": "2027-02-24",
+   "amount": 2400000,
+   "category": "Castings"
+  },
+  {
+   "vendor": "Job-work units",
+   "due": "2027-01-04",
+   "amount": 900000,
+   "category": "Job work"
+  },
+  {
+   "vendor": "Job-work units",
+   "due": "2027-02-03",
+   "amount": 900000,
+   "category": "Job work"
+  },
+  {
+   "vendor": "Job-work units",
+   "due": "2027-03-03",
+   "amount": 900000,
+   "category": "Job work"
+  },
+  {
+   "vendor": "Electricity",
+   "due": "2027-01-18",
+   "amount": 550000,
+   "category": "Power"
+  },
+  {
+   "vendor": "Electricity",
+   "due": "2027-02-17",
+   "amount": 550000,
+   "category": "Power"
+  }
+ ],
+ "onetime": [
+  {
+   "date": "2027-01-05",
+   "label": "Machine loan EMI",
+   "amount": 900000
+  },
+  {
+   "date": "2027-01-20",
+   "label": "GST, December",
+   "amount": 1800000
+  },
+  {
+   "date": "2027-01-27",
+   "label": "New die set",
+   "amount": 4200000
+  },
+  {
+   "date": "2027-02-05",
+   "label": "Machine loan EMI",
+   "amount": 900000
+  },
+  {
+   "date": "2027-02-19",
+   "label": "GST, January",
+   "amount": 1800000
+  },
+  {
+   "date": "2027-03-05",
+   "label": "Machine loan EMI",
+   "amount": 900000
+  }
+ ],
+ "planned": [],
+ "actuals": {
+  "ar": [
+   5500000,
+   2200000
+  ],
+  "contracts": [
+   0,
+   0
+  ],
+  "tail": [
+   1240000,
+   1390000
+  ],
+  "payroll": [
+   -5000000,
+   -600000
+  ],
+  "ap": [
+   -2600000,
+   -1700000
+  ],
+  "onetime": [
+   -900000,
+   -1800000
+  ],
+  "planned": [
+   0,
+   0
+  ],
+  "revolver": [
+   0,
+   0
+  ]
+ },
+ "prior": {
+  "ar": [
+   5500000,
+   2200000
+  ],
+  "contracts": [
+   0,
+   0
+  ],
+  "tail": [
+   1200000,
+   1200000
+  ],
+  "payroll": [
+   -5000000,
+   -600000
+  ],
+  "ap": [
+   -1700000,
+   -1700000
+  ],
+  "onetime": [
+   -900000,
+   -1950000
+  ],
+  "planned": [
+   0,
+   0
+  ],
+  "revolver": [
+   0,
+   0
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "s1",
+   "name": "Vehicle maker A pays two weeks later",
+   "on": true,
+   "adj": [
+    {
+     "t": "delay",
+     "who": "Vehicle maker A",
+     "days": 14
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Buy a new machine in February",
+   "on": false,
+   "adj": [
+    {
+     "t": "once",
+     "label": "Machine down payment",
+     "amount": -2500000,
+     "date": "2027-02-08"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Lose Tractor maker C from January",
+   "on": false,
+   "adj": [
+    {
+     "t": "lose",
+     "who": "Tractor maker C",
+     "from": "2027-01-01"
+    }
+   ]
+  }
+ ]
+};
+const LINES = [
+  ["ar","Open bills to customers",1],["contracts","Bills still to be raised",1],["tail","Small customers",1],
+  ["payroll","Wages, salaries and PF",-1],["ap","Suppliers",-1],["onetime","GST, EMI and one-time",-1],
+  ["planned","Planned items",0],["revolver","Bank limit drawn / (repaid)",0]
+];
+const SCN_COLORS = ["#f08c00","#8e5cd9","#0e9f8e","#d6336c","#5c7cfa"];
+
+/* ---------- state ---------- */
+const clone = o => JSON.parse(JSON.stringify(o));
+const embedded = (()=>{ try{ return JSON.parse(document.getElementById("state").textContent) }catch(e){ return null } })();
+let local = null;
+try{ local = JSON.parse(localStorage.getItem("13wcf-demo-v1")) }catch(e){}
+let S = clone(SAMPLE);
+for (const c of [embedded, local]) if (c && c.start && (c.savedAt||0) >= (S.savedAt||0)) S = c;
+const hist = [];
+const persist = () => { S.savedAt = Date.now(); try{ localStorage.setItem("13wcf-demo-v1", JSON.stringify(S)) }catch(e){} };
+const change = fn => { hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); fn(); persist(); render(); };
+
+/* ---------- helpers ---------- */
+const DAY = 864e5;
+const dn = s => { const [y,m,d] = String(s).split("-").map(Number); return Math.round(Date.UTC(y,m-1,d)/DAY) };
+const ds = n => new Date(n*DAY).toISOString().slice(0,10);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const short = n => { const d = new Date(n*DAY); return d.getUTCDate()+" "+MON[d.getUTCMonth()] };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (v, k) => { const a = Math.abs(v); const s = k && a>=1e7 ? (a/1e7).toFixed(2)+" crore" : k && a>=1e5 ? (a/1e5).toFixed(1).replace(/\.0$/,"")+" lakh" : Math.round(a).toLocaleString("en-IN"); return (v<0?"−":"")+"Rs "+s };
+const cell = v => v === 0 ? "–" : (v<0 ? "(" + Math.round(-v).toLocaleString("en-IN") + ")" : Math.round(v).toLocaleString("en-IN"));
+const $ = id => document.getElementById(id);
+const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(()=>t.hidden=true, 2600) };
+const custOf = name => S.customers.find(c => c.name.toLowerCase() === String(name).trim().toLowerCase());
+
+/* ---------- forecast engine ---------- */
+function forecast(scn, basis = S.basis) {
+  const adj = scn ? scn.adj : [];
+  const w0 = dn(S.start) + 7*(S.closed-2 < 0 ? 0 : S.closed-2); // window start: 2 closed weeks then 11 forecast
+  const firstAbs = Math.max(0, S.closed-2);
+  const asof = dn(S.start) + 7*S.closed;
+  const N = 13;
+  const L = {}; LINES.forEach(([k]) => L[k] = Array(N).fill(0));
+  const items = {}; LINES.forEach(([k]) => items[k] = []);
+  const wk = d => Math.floor((d - w0)/7);
+  const put = (k, d, v, label) => { if (d < asof) d = asof; const i = wk(d); if (i >= 0 && i < N && v) { L[k][i] += v; items[k].push({d, v, label, i}) } };
+  const delayFor = who => adj.filter(a => a.t==="delay" && (a.who==="All customers" || a.who===who)).reduce((s,a)=>s+(+a.days||0),0);
+  const lost = (who, d) => adj.some(a => a.t==="lose" && a.who===who && d >= dn(a.from));
+  const payDays = (cust, terms) => {
+    if (basis === "nominal") return terms;
+    if (cust && cust.dtp != null && cust.paid >= 3) return cust.dtp;
+    return terms + S.slip;
+  };
+  // open AR (dedupe by invoice id, skip excluded)
+  const seen = new Set();
+  for (const r of S.ar) {
+    if (r.exclude || seen.has(r.id)) continue; seen.add(r.id);
+    const c = custOf(r.customer); const terms = r.terms ?? c?.terms ?? 30;
+    let d = dn(r.date) + payDays(c, terms);
+    if (d < asof) d = asof + S.lag;
+    put("ar", d + delayFor(c?.name || r.customer), r.amount, (c?.name||r.customer)+" "+r.id);
+  }
+  for (const r of S.contracts) {
+    if (lost(r.customer, dn(r.date))) continue;
+    const c = custOf(r.customer);
+    put("contracts", dn(r.date) + payDays(c, r.terms) + delayFor(r.customer), r.amount, r.customer+" "+r.memo);
+  }
+  const growth = adj.filter(a=>a.t==="growth").reduce((s,a)=>s+(+a.pct||0),0)/100;
+  for (let i=0;i<N;i++) if (w0+7*i >= asof) { L.tail[i] += S.tail*(1+growth); items.tail.push({d:w0+7*i,v:S.tail*(1+growth),label:"Weekly run-rate",i}) }
+  for (const r of S.payroll) put("payroll", dn(r.date), -r.amount, r.label);
+  for (const a of adj.filter(a=>a.t==="hire")) for (let i=0;i<N;i++) { const d = w0+7*i; if (d >= asof && d+6 >= dn(a.from)) put("payroll", d, -(a.monthly*12/52), a.label||"New hires") }
+  for (const r of S.ap) put("ap", dn(r.due), -r.amount, r.vendor);
+  for (const a of adj.filter(a=>a.t==="cut")) for (let i=0;i<N;i++) { const d = w0+7*i; if (d >= asof && d+6 >= dn(a.from)) put("ap", d, (a.monthly*12/52), a.label||"Cost cut") }
+  for (const r of S.onetime) put("onetime", dn(r.date), -(r.amount ?? Math.round(S.drawn*S.rate/12)), r.label);
+  for (const r of S.planned) put("planned", dn(r.date), +r.amount, r.label);
+  for (const a of adj.filter(a=>a.t==="once")) put("planned", dn(a.date), +a.amount, a.label||"Scenario item");
+  // actual weeks
+  const isAct = Array.from({length:N}, (_,i) => firstAbs + i < S.closed);
+  for (let i=0;i<N;i++) if (isAct[i]) for (const [k] of LINES) { L[k][i] = S.actuals[k]?.[firstAbs+i] || 0; }
+  // begin cash: start balance + actual nets of weeks before the window
+  let begin = S.beginCash;
+  for (let a=0;a<firstAbs;a++) for (const [k] of LINES) begin += S.actuals[k]?.[a] || 0;
+  let drawn = S.drawn; for (let a=0;a<firstAbs;a++) drawn += S.actuals.revolver?.[a]||0;
+  const rows = { begin:[], net:[], end:[], drawn:[], avail:[], head:[] };
+  let cash = begin;
+  for (let i=0;i<N;i++) {
+    rows.begin[i] = cash;
+    let net = LINES.reduce((s,[k]) => s + L[k][i], 0);
+    if (!isAct[i] && S.autoDraw) {
+      const need = S.covenant + S.cushion - (cash + net);
+      if (need > 0) { const draw = Math.min(Math.ceil(need/S.drawStep)*S.drawStep, S.facility - drawn); if (draw > 0) { L.revolver[i] += draw; net += draw; items.revolver.push({d:w0+7*i,v:draw,label:"Bank limit used to stay above minimum",i}) } }
+    }
+    drawn += isAct[i] ? 0 : L.revolver[i]; if (isAct[i]) drawn += L.revolver[i];
+    cash += net;
+    rows.net[i] = net; rows.end[i] = cash; rows.drawn[i] = drawn; rows.avail[i] = S.facility - drawn; rows.head[i] = cash - S.covenant;
+  }
+  const weeks = Array.from({length:N}, (_,i) => w0 + 7*i);
+  let low = 0; for (let i=0;i<N;i++) if (!isAct[i] && (isAct[low] || rows.end[i] < rows.end[low])) low = i;
+  return { weeks, isAct, L, rows, items, low, asof, firstAbs, N };
+}
+
+/* ---------- chart ---------- */
+function drawChart(svg, series, F) {
+  const W = svg.clientWidth || 700, H = +svg.getAttribute("height");
+  const m = {l:98, r:14, t:16, b:34};
+  const all = series.flatMap(s => s.data).concat([S.covenant, 0]);
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi-lo)*.08; lo -= pad; hi += pad;
+  const x = i => m.l + (W-m.l-m.r) * (i/(F.N-1));
+  const y = v => m.t + (H-m.t-m.b) * (1 - (v-lo)/(hi-lo));
+  const step = [5e5,1e6,2.5e6,5e6,1e7].find(s => (hi-lo)/s <= 6) || 2e7;
+  let g = "";
+  const actEnd = F.isAct.lastIndexOf(true);
+  if (actEnd >= 0) g += `<rect x="${m.l-6}" y="${m.t}" width="${x(actEnd)-m.l+12}" height="${H-m.t-m.b}" style="fill:var(--act)"/><text x="${m.l}" y="${m.t+14}">Actual</text>`;
+  for (let v = Math.ceil(lo/step)*step; v <= hi; v += step) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${money(v,1)}</text>`;
+  const every = W < 520 ? 3 : W < 800 ? 2 : 1;
+  F.weeks.forEach((d,i) => { if (i % every === 0) g += `<text x="${x(i)}" y="${H-10}" text-anchor="middle">${short(d)}</text>` });
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(S.covenant)}" y2="${y(S.covenant)}" style="stroke:var(--red)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${(actEnd>=0?x(actEnd):m.l)+12}" y="${y(S.covenant)+18}" style="fill:var(--red)">Minimum balance ${money(S.covenant,1)}</text>`;
+  series.slice().reverse().forEach(s => {
+    const p = s.data.map((v,i) => `${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    if (s.base) g += `<path d="${p}L${x(F.N-1)},${H-m.b}L${m.l},${H-m.b}Z" fill="rgba(59,79,216,.07)"/>`;
+    g += `<path d="${p}" fill="none" style="stroke:${s.color}" stroke-width="${s.base?3:2}" ${s.base?"":'stroke-dasharray="1 0"'} stroke-linejoin="round"/>`;
+    s.data.forEach((v,i) => { if (v < S.covenant && !F.isAct[i]) g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" style="fill:var(--red)"/>` });
+  });
+  const b = series[0]; const li = F.low;
+  g += `<circle cx="${x(li)}" cy="${y(b.data[li])}" r="6" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`;
+  const tx = Math.min(Math.max(x(li), m.l+70), W-m.r-70);
+  g += `<text x="${tx}" y="${Math.min(y(b.data[li])+24, H-m.b-6)}" text-anchor="middle" style="fill:var(--ink);font-weight:600">Low ${money(b.data[li],1)}</text>`;
+  svg.innerHTML = g;
+}
+
+/* ---------- views ---------- */
+const scnF = s => forecast(s);
+let chartMode = "bal";
+function spark(data, color) {
+  const W = 200, H = 36, lo = Math.min(...data), hi = Math.max(...data), r = hi - lo || 1;
+  const pts = data.map((v,i) => `${(i/(data.length-1)*W).toFixed(1)},${(H-3-(v-lo)/r*(H-6)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" style="stroke:${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+const badge = (pct, goodUp = true) => { if (!isFinite(pct)) return ""; const up = pct >= 0; return `<span class="badge ${up===goodUp?"up":"down"}">${up?"▲":"▼"} ${Math.abs(pct).toFixed(0)}%</span>` };
+function drawFlow(svg, F) {
+  const W = svg.clientWidth || 700, H = +svg.getAttribute("height"), m = {l:98, r:14, t:16, b:34};
+  const inn = F.weeks.map((_,i) => LINES.reduce((s,[k]) => s + Math.max(0, F.L[k][i]), 0));
+  const out = F.weeks.map((_,i) => LINES.reduce((s,[k]) => s + Math.min(0, F.L[k][i]), 0));
+  const hi = Math.max(...inn, 1)*1.1, lo = Math.min(...out, -1)*1.1;
+  const y = v => m.t + (H-m.t-m.b) * (1 - (v-lo)/(hi-lo));
+  const bw = (W-m.l-m.r)/F.N, w = Math.max(4, Math.min(22, bw*0.55));
+  const step = [5e5,1e6,2.5e6,5e6].find(s => (hi-lo)/s <= 6) || 1e7;
+  let g = "";
+  for (let v = Math.ceil(lo/step)*step; v <= hi; v += step) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${money(v,1)}</text>`;
+  const every = W < 520 ? 3 : W < 800 ? 2 : 1;
+  F.weeks.forEach((d,i) => { const cx = m.l + bw*i + bw/2; const op = F.isAct[i] ? .45 : 1;
+    g += `<rect x="${cx-w/2}" y="${y(inn[i])}" width="${w}" height="${y(0)-y(inn[i])}" rx="4" style="fill:var(--blue);opacity:${op}"/>`;
+    g += `<rect x="${cx-w/2}" y="${y(0)}" width="${w}" height="${y(out[i])-y(0)}" rx="4" style="fill:#f08c00;opacity:${op}"/>`;
+    if (i % every === 0) g += `<text x="${cx}" y="${H-10}" text-anchor="middle">${short(d)}</text>` });
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--mute)"/>`;
+  svg.innerHTML = g;
+}
+function drawDash() {
+  if (!dashSeries) return;
+  if (chartMode === "bal") drawChart($("chart"), dashSeries.series, dashSeries.F); else drawFlow($("chart"), dashSeries.F);
+}
+function renderDashboard() {
+  const F = forecast(null); const r = F.rows; const li = F.low; const fi = F.isAct.indexOf(false);
+  const cur = r.begin[fi] ?? r.end[F.N-1];
+  const breaches = F.weeks.filter((_,i) => !F.isAct[i] && r.end[i] < S.covenant);
+  const headroom = r.end[li] - S.covenant;
+  $("headline").textContent = breaches.length
+    ? `Cash falls below your minimum in ${breaches.length} week${breaches.length>1?"s":""}, first the week of ${short(breaches[0])}`
+    : `Cash stays above your minimum; the low is ${money(r.end[li],1)} the week of ${short(F.weeks[li])}`;
+  $("sub").textContent = `Collections are timed on ${S.basis==="actual"?"how many days each customer really takes to pay":"invoice terms"}. ${S.closed} week${S.closed>1?"s":""} closed with bank actuals.`;
+  const liq = cur + r.avail[fi>=0?fi:F.N-1];
+  $("hero").innerHTML = `<span>Cash today</span><div class="big">${money(cur)}</div>
+    <div>${breaches.length ? `<span class="badge down">${breaches.length} week${breaches.length>1?"s":""} below minimum</span>` : `<span class="badge up">Above minimum all 13 weeks</span>`}</div>
+    <div class="sub"><div><span>Lowest point</span><b>${money(r.end[li],1)}</b><span>Week of ${short(F.weeks[li])}</span></div><div><span>Cash at week 13</span><b>${money(r.end[F.N-1],1)}</b><span>${short(F.weeks[F.N-1])}</span></div></div>
+    <div><div style="display:flex;justify-content:space-between"><span>Cash plus unused bank limit</span><span style="color:#fff;font-weight:600">${money(liq,1)}</span></div><div class="meter" style="margin-top:6px"><i style="width:${Math.min(100,Math.max(0,cur/liq*100))}%"></i></div></div>`;
+  const fw = F.weeks.map((_,i)=>i).filter(i=>!F.isAct[i]), aw = F.weeks.map((_,i)=>i).filter(i=>F.isAct[i]);
+  const inW = i => LINES.reduce((s,[k]) => s + Math.max(0, F.L[k][i]), 0), outW = i => -LINES.reduce((s,[k]) => s + Math.min(0, F.L[k][i]), 0);
+  const avg = (ix, f) => ix.length ? ix.reduce((s,i)=>s+f(i),0)/ix.length : NaN;
+  const inT = fw.reduce((s,i)=>s+inW(i),0), outT = fw.reduce((s,i)=>s+outW(i),0);
+  const kp = [
+    ["Cash in, next " + fw.length + " weeks", money(inT,1), badge((avg(fw,inW)/avg(aw,inW)-1)*100, true), "Weekly average vs closed weeks", spark(fw.map(inW), "var(--blue)")],
+    ["Cash out, next " + fw.length + " weeks", money(-outT,1), badge((avg(fw,outW)/avg(aw,outW)-1)*100, false), "Weekly average vs closed weeks", spark(fw.map(outW), "#f08c00")],
+    ["Headroom at the low", `<span class="${headroom<0?"bad":""}">${money(headroom,1)}</span>`, `<span class="badge ${headroom<0?"down":"up"}">${headroom<0?"Short":"OK"}</span>`, "Above the " + money(S.covenant,1) + " minimum", spark(r.head, headroom<0?"var(--red)":"var(--teal)")],
+    ["Bank limit unused", money(r.avail[F.N-1],1), `<span class="badge ${r.avail[F.N-1]<S.facility*.2?"down":"up"}">${Math.round((1-r.avail[F.N-1]/S.facility)*100)}% used</span>`, "Of a " + money(S.facility,1) + " limit", spark(r.avail, "var(--mute)")]
+  ];
+  $("figs").innerHTML = kp.map(k => `<div class="kpi"><div class="top2"><span class="mute">${k[0]}</span>${k[2]}</div><b>${k[1]}</b>${k[4]}<span class="mute">${k[3]}</span></div>`).join("");
+  const on = S.scenarios.filter(s=>s.on);
+  const series = [{name:"Base forecast", color:"var(--blue)", base:true, data:r.end}].concat(on.map(s=>({name:s.name, color:SCN_COLORS[S.scenarios.indexOf(s)%SCN_COLORS.length], data:forecast(s).rows.end})));
+  dashSeries = {series, F};
+  [...$("charttab").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v===chartMode));
+  $("charttitle").textContent = chartMode==="bal" ? "Cash balance" : "Cash in vs cash out";
+  drawDash();
+  $("legend").innerHTML = chartMode==="bal"
+    ? series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("") + `<span><i style="background:var(--red)"></i>Minimum balance</span>`
+    : `<span><i style="background:var(--blue)"></i>Cash in</span><span><i style="background:#f08c00"></i>Cash out</span><span>Faded bars are closed weeks</span>`;
+  // donut of outflows
+  const parts = LINES.filter(l=>l[2]!==1).map(([k,n]) => [n, -F.L[k].reduce((s,v,i)=>s+(F.isAct[i]?0:Math.min(0,v)),0)]).filter(p=>p[1]>0);
+  const tot = parts.reduce((s,p)=>s+p[1],0) || 1; const cols = ["#3b4fd8","#f08c00","#8e5cd9","#0e9f8e","#d6336c","#5c7cfa"];
+  let off = 0; const C = 2*Math.PI*52;
+  const arcs = parts.map((p,i) => { const len = p[1]/tot*C; const a = `<circle cx="70" cy="70" r="52" fill="none" style="stroke:${cols[i%cols.length]}" stroke-width="18" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += len; return a }).join("");
+  $("donut").innerHTML = `<div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="Cash out by type">${arcs}<text x="70" y="66" text-anchor="middle" style="font-size:11px">Total out</text><text x="70" y="84" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:15px">${money(tot,1)}</text></svg>
+    <ul>${parts.map((p,i)=>`<li><i style="background:${cols[i%cols.length]}"></i>${p[0]}<span>${Math.round(p[1]/tot*100)}%</span></li>`).join("")}</ul></div>`;
+  // upcoming payments
+  const up = []; LINES.forEach(([k]) => F.items[k].forEach(it => { if (it.v < 0 && !F.isAct[it.i]) up.push(it) }));
+  up.sort((a,b) => a.d - b.d || a.v - b.v);
+  const big = up.filter(it => it.v <= -500000).slice(0, 6);
+  $("upcoming").innerHTML = big.map(it => `<div class="it"><span class="ic">${esc(String(it.label).trim().slice(0,1).toUpperCase())}</span><span class="tx">${esc(it.label)}<small>${short(it.d)}</small></span><span class="amt">${money(it.v)}</span></div>`).join("") || `<p class="mute">No large payments coming up.</p>`;
+  // watch list
+  const w = [];
+  if (breaches.length) w.push(["bad", `Below the ${money(S.covenant,1)} minimum in the weeks of ${breaches.map(short).join(", ")}. Turn on auto-draw in Settings to see how much bank limit you would need, or try a scenario.`]);
+  const slow = S.customers.filter(c=>c.dtp!=null && c.dtp - c.terms >= 15).sort((a,b)=>(b.dtp-b.terms)-(a.dtp-a.terms));
+  if (slow.length) w.push(["warn", `${slow.map(c=>`${esc(c.name)} pays ${c.dtp-c.terms} days late`).join("; ")}.`]);
+  const nohist = S.customers.filter(c=>c.dtp==null || c.paid<3);
+  if (nohist.length) w.push(["warn", `No payment history for ${nohist.map(c=>esc(c.name)).join(", ")}: using terms plus ${S.slip} days (guess).`]);
+  const ex = S.ar.filter(r=>r.exclude);
+  if (ex.length) w.push(["mute", `Left out of collections: ${ex.map(r=>esc(r.id)+" "+money(r.amount,1)+" ("+esc(r.memo||"excluded")+")").join(", ")}.`]);
+  $("watch").innerHTML = w.map(([c,t]) => `<p class="${c}">${t}</p>`).join("") || `<p class="good">Nothing needs attention.</p>`;
+}
+let dashSeries = null;
+
+const kcard = (label, value, badge = "", note = "") => `<div class="kpi"><div class="top2"><span class="mute">${label}</span>${badge}</div><b>${value}</b>${note?`<span class="mute">${note}</span>`:""}</div>`;
+const pill = (cls, t) => `<span class="badge ${cls}">${t}</span>`;
+function forecastTable(F) {
+  const r = F.rows;
+  const hd = `<thead><tr><th>Week of</th>${F.weeks.map((d,i)=>`<th class="${F.isAct[i]?"act":""}">${short(d)}<br><span class="wk ${F.isAct[i]?"a":""}">${F.isAct[i]?"Actual":"Forecast"}</span></th>`).join("")}<th>13-wk total</th></tr></thead>`;
+  const td = (v,i,extra="") => `<td class="${F.isAct[i]?"act":""} ${v<0?"neg":""} ${extra}">${cell(v)}</td>`;
+  const row = (name, arr, cls="", total=true) => `<tr class="${cls}"><td>${name}</td>${arr.map((v,i)=>td(v,i)).join("")}<td>${total?cell(arr.reduce((a,b)=>a+b,0)):""}</td></tr>`;
+  const line = (k, n) => `<tr><td>${n}</td>${F.L[k].map((v,i)=> F.isAct[i] || !v ? td(v,i) : `<td class="${v<0?"neg":""}"><button class="open" data-k="${k}" data-i="${i}" aria-label="${n}, week of ${short(F.weeks[i])}: show the bills">${cell(v)}</button></td>`).join("")}<td>${cell(F.L[k].reduce((a,b)=>a+b,0))}</td></tr>`;
+  const sec = t => `<tr class="sec"><td>${t}</td>${"<td></td>".repeat(F.N+1)}</tr>`;
+  let b = row("Beginning cash", r.begin, "", false);
+  b += sec("Cash in"); for (const [k,n,sg] of LINES) if (sg===1) b += line(k, n);
+  b += sec("Cash out"); for (const [k,n,sg] of LINES) if (sg===-1) b += line(k, n);
+  b += sec("Other"); for (const [k,n,sg] of LINES) if (sg===0) b += line(k, n);
+  b += row("Net cash flow", r.net, "tot");
+  b += `<tr class="end"><td>Ending cash</td>${r.end.map((v,i)=>td(v,i, v<S.covenant&&!F.isAct[i]?"breach":"")).join("")}<td></td></tr>`;
+  b += sec("Minimum and bank limit");
+  b += row("Minimum balance", r.end.map(()=>S.covenant), "", false);
+  b += `<tr><td>Headroom</td>${r.head.map((v,i)=>td(v,i, v<0&&!F.isAct[i]?"breach":"")).join("")}<td></td></tr>`;
+  b += row("Bank limit used", r.drawn, "", false);
+  b += row("Bank limit unused", r.avail, "", false);
+  b += row("Cash plus unused limit", r.end.map((v,i)=>v+r.avail[i]), "tot", false);
+  return hd + "<tbody>" + b + "</tbody>";
+}
+let openF = null;
+function showBehind(k, i) {
+  const its = openF.items[k].filter(it => it.i === i).sort((a,b) => a.d-b.d || b.v-a.v), n = LINES.find(l => l[0]===k)[1];
+  $("behind").hidden = false;
+  $("behind").innerHTML = `<h3>${n}, week of ${short(openF.weeks[i])}: ${money(openF.L[k][i])}</h3><div class="scroll"><table><thead><tr><th>What</th><th>Expected</th><th>Amount</th></tr></thead><tbody>${its.map(it=>`<tr><td>${esc(it.label)}</td><td>${short(it.d)}</td><td>${cell(it.v)}</td></tr>`).join("")}</tbody></table></div><p class="mute" style="margin:10px 0 0">${k==="ar"||k==="contracts" ? (S.basis==="actual" ? "Dates use each customer's actual days to pay. Change them on the Customers page." : "Dates use the bill terms.") : k==="tail" ? "A weekly estimate for small customers. Change it in Settings." : "Dates come from your bills and planned items."}</p>`;
+}
+function renderForecast() {
+  const sel = $("fscn"); const v = sel.value;
+  sel.innerHTML = `<option value="">Base forecast</option>` + S.scenarios.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+  sel.value = S.scenarios.some(s=>s.id===v) ? v : "";
+  [...$("basis").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.v===S.basis));
+  const F = forecast(S.scenarios.find(s=>s.id===sel.value) || null); const r = F.rows;
+  const fw = F.weeks.map((_,i)=>i).filter(i=>!F.isAct[i]); const fi = fw[0] ?? 0;
+  const inT = fw.reduce((s,i)=>s+LINES.reduce((t,[k])=>t+Math.max(0,F.L[k][i]),0),0), outT = fw.reduce((s,i)=>s+LINES.reduce((t,[k])=>t+Math.min(0,F.L[k][i]),0),0);
+  const br = fw.filter(i=>r.end[i]<S.covenant).length;
+  $("fstats").innerHTML = kcard("Opening cash", money(r.begin[fi],1), "", "Week of "+short(F.weeks[fi])) + kcard("Cash in", money(inT,1), pill("up","In"), fw.length+" forecast weeks") + kcard("Cash out", money(outT,1), pill("down","Out"), fw.length+" forecast weeks") + kcard("Ending cash", money(r.end[F.N-1],1), br?pill("down",br+" weeks below"):pill("up","Above minimum"), "Week of "+short(F.weeks[F.N-1]));
+  $("ftable").innerHTML = forecastTable(F); openF = F; $("behind").hidden = true;
+}
+function csvOf() {
+  const F = forecast(S.scenarios.find(s=>s.id===$("fscn").value) || null);
+  const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g,'""')}"` : s;
+  const out = [["Line", ...F.weeks.map(ds)]];
+  out.push(["Beginning cash", ...F.rows.begin]);
+  for (const [k,n] of LINES) out.push([n, ...F.L[k]]);
+  out.push(["Net cash flow", ...F.rows.net], ["Ending cash", ...F.rows.end], ["Headroom", ...F.rows.head]);
+  return out.map(r => r.map(v => typeof v === "number" ? Math.round(v) : q(v)).join(",")).join("\n");
+}
+
+const ADJ = {
+  delay:{label:"Customer pays later", f:a=>`<select data-k="who">${["All customers",...S.customers.map(c=>c.name)].map(n=>`<option ${n===a.who?"selected":""}>${esc(n)}</option>`).join("")}</select> pays <input data-k="days" type="number" style="width:6em" value="${esc(a.days)}"> days later`, d:{t:"delay",who:"All customers",days:15}},
+  lose:{label:"Lose a customer", f:a=>`Lose <select data-k="who">${S.customers.map(c=>`<option ${c.name===a.who?"selected":""}>${esc(c.name)}</option>`).join("")}</select> for bills from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"lose",who:"",from:"2027-02-01"}},
+  hire:{label:"Hire people", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> costing <input data-k="monthly" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"hire",label:"New hires",monthly:300000,from:"2027-02-01"}},
+  cut:{label:"Cut spending", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> saving <input data-k="monthly" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"cut",label:"Pause overtime",monthly:200000,from:"2027-01-15"}},
+  growth:{label:"Small-customer sales change", f:a=>`Small-customer collections change by <input data-k="pct" type="number" style="width:6em" value="${esc(a.pct)}"> %`, d:{t:"growth",pct:10}},
+  once:{label:"One-off cash item", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> of <input data-k="amount" type="number" step="1000" style="width:8em" value="${esc(a.amount)}"> on <input data-k="date" type="date" value="${esc(a.date)}">`, d:{t:"once",label:"New machine",amount:-2500000,date:"2027-02-08"}}
+};
+function renderScenarios() {
+  const base = forecast(null);
+  $("scnlist").innerHTML = S.scenarios.map((s,si) => { const F = forecast(s), r = F.rows, br = r.end.filter((v,i)=>!F.isAct[i]&&v<S.covenant).length, d = r.end[F.N-1]-base.rows.end[F.N-1];
+    return `<div class="scn" data-s="${si}">
+    <div class="row" style="align-items:center;flex-wrap:nowrap"><span class="cdot" style="background:${SCN_COLORS[si%SCN_COLORS.length]}"></span><input data-f="name" value="${esc(s.name)}" style="flex:1;font-weight:600" aria-label="Scenario name"><button class="danger" data-act="del">Delete</button></div>
+    <label class="switch"><input type="checkbox" data-f="on" ${s.on?"checked":""}> Show on dashboard</label>
+    <div class="res"><div><span>Lowest cash</span><b class="${r.end[F.low]<S.covenant?"bad":""}">${money(r.end[F.low],1)}</b></div><div><span>Weeks below</span><b class="${br?"bad":""}">${br}</b></div><div><span>Week 13 vs base</span><b class="${d<0?"bad":d>0?"good":""}">${d>0?"+":""}${money(d,1)}</b></div></div>
+    ${s.adj.map((a,ai)=>`<div class="adj" data-a="${ai}"><span class="chip">${ADJ[a.t].label}</span>${ADJ[a.t].f(a)}<button class="danger" data-act="rm" aria-label="Remove change">Remove</button></div>`).join("")}
+    <select data-f="newadj" aria-label="Add a change" style="justify-self:start"><option value="">+ Add a change</option>${Object.entries(ADJ).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select>
+  </div>` }).join("") || `<div class="card" style="padding:24px"><p class="mute">No scenarios yet. Create one to test a what-if.</p></div>`;
+  const series = [{name:"Base forecast",color:"var(--blue)",base:true,data:base.rows.end}].concat(S.scenarios.map((s,i)=>({name:s.name,color:SCN_COLORS[i%SCN_COLORS.length],data:forecast(s).rows.end})));
+  scnSeries = {series, F:base};
+  drawChart($("chart2"), series, base);
+  $("legend2").innerHTML = series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+  $("scntable").innerHTML = `<thead><tr><th>Scenario</th><th>Lowest cash</th><th>Week of low</th><th>Weeks below minimum</th><th>Cash at week 13</th><th>vs base</th></tr></thead><tbody>` +
+    [null, ...S.scenarios].map(s => { const F = forecast(s); const r = F.rows; const br = r.end.filter((v,i)=>!F.isAct[i]&&v<S.covenant).length;
+      return `<tr><td>${esc(s?s.name:"Base forecast")}</td><td class="${r.end[F.low]<S.covenant?"breach":""}">${money(r.end[F.low],1)}</td><td>${short(F.weeks[F.low])}</td><td>${br?pill("down",br):pill("up","0")}</td><td>${money(r.end[F.N-1],1)}</td><td>${s?money(r.end[F.N-1]-base.rows.end[F.N-1],1):"–"}</td></tr>` }).join("") + "</tbody>";
+}
+let scnSeries = null;
+
+function renderCustomers() {
+  const F = forecast(null);
+  const by = {}; for (const k of ["ar","contracts"]) for (const it of F.items[k]) { const c = S.customers.find(c=>it.label.startsWith(c.name)); if (c) by[c.name] = (by[c.name]||0) + it.v; }
+  const open = {}; const seen = new Set(); for (const r of S.ar) { if (r.exclude||seen.has(r.id)) continue; seen.add(r.id); const c = custOf(r.customer); const n = c?c.name:r.customer; open[n] = (open[n]||0) + r.amount; }
+  const list = S.customers.slice().sort((a,b)=>(by[b.name]||0)-(by[a.name]||0));
+  const st = c => { const d = c.dtp!=null && c.paid>=3 ? c.dtp : null; if (d==null) return ["none","No history"]; const l = d-c.terms; return l>=15?["late",l+" days late"]:l>5?["slow",l+" days late"]:["ok","On terms"] };
+  const hist = list.filter(c=>c.dtp!=null&&c.paid>=3); const wavg = hist.length ? Math.round(hist.reduce((s,c)=>s+c.dtp,0)/hist.length) : null;
+  const totOpen = Object.values(open).reduce((a,b)=>a+b,0), totCol = Object.values(by).reduce((a,b)=>a+b,0);
+  const late = list.filter(c=>st(c)[0]==="late").length;
+  $("cstats").innerHTML = kcard("Open receivables", money(totOpen,1), "", Object.keys(open).length+" customers") + kcard("Collections, 13 weeks", money(totCol,1), "", "Bills sent and still to be raised") + kcard("Average days to pay", wavg!=null?wavg+" days":"–", "", "Customers with history") + kcard("Paying 15+ days late", String(late), late?pill("down","Watch"):pill("up","None"), "Of "+list.length+" customers");
+  const mx = Math.max(90, ...list.map(c=>Math.max(c.dtp||0, c.terms+S.slip)));
+  $("dtpbars").innerHTML = `<div style="padding:0 10px">` + list.map(c => { const d = c.dtp!=null && c.paid>=3 ? c.dtp : null; const [k] = st(c);
+    return `<div class="hbar"><span>${esc(c.name)}</span><div class="track"><span style="width:${(d??c.terms+S.slip)/mx*100}%;background:${k==="none"?"var(--line)":k==="late"?"var(--red)":k==="slow"?"var(--yel)":"var(--teal)"}"></span><em style="left:${c.terms/mx*100}%"></em></div><span style="text-align:right">${d!=null?d+" days":"no history"}</span></div>` }).join("") + `<p class="note">No history: terms plus ${S.slip} days is used (guess).</p></div>`;
+  $("ctable").innerHTML = `<thead><tr><th>Customer</th><th>Status</th><th>Terms</th><th>Days to pay</th><th>Paid invoices</th><th>Open bills</th><th>Collections, 13 weeks</th></tr></thead><tbody>` +
+    list.map(c => { const [k,t] = st(c); return `<tr><td><span class="who"><span class="ini">${esc(c.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</span><span>${esc(c.name)}<br><small class="mute">${esc(c.tier)}</small></span></span></td><td><span class="status ${k}">${t}</span></td><td>${c.terms} days</td><td><input type="number" data-c="${esc(c.name)}" value="${c.dtp??""}" placeholder="none" style="width:6em" aria-label="Days to pay for ${esc(c.name)}"></td><td>${c.paid}</td><td>${cell(open[c.name]||0)}</td><td>${cell(by[c.name]||0)}</td></tr>` }).join("") + "</tbody>";
+}
+function renderVariance() {
+  const n = S.closed; const first = Math.max(0, n-4);
+  const wks = []; for (let a=first;a<n;a++) wks.push(a);
+  const head = `<thead><tr><th>Line</th>${wks.map(a=>`<th colspan="3">Week of ${short(dn(S.start)+7*a)}</th>`).join("")}</tr><tr><th></th>${wks.map(()=>"<th>Forecast</th><th>Actual</th><th>Variance</th>").join("")}</tr></thead>`;
+  let body = "";
+  const tot = wks.map(()=>[0,0]);
+  for (const [k,name] of LINES) {
+    body += `<tr><td>${name}</td>` + wks.map((a,j)=>{ const f = S.prior[k]?.[a]||0, ac = S.actuals[k]?.[a]||0, v = ac - f; tot[j][0]+=f; tot[j][1]+=ac;
+      return `<td>${cell(f)}</td><td>${cell(ac)}</td><td class="${Math.abs(v)>=100000?(v<0?"bad":"good"):""}">${cell(v)}</td>` }).join("") + "</tr>";
+  }
+  body += `<tr class="tot"><td>Net cash flow</td>` + tot.map(([f,a])=>`<td>${cell(f)}</td><td>${cell(a)}</td><td class="${a-f<0?"bad":"good"}">${cell(a-f)}</td>`).join("") + "</tr>";
+  $("vtable").innerHTML = head + "<tbody>" + body + "</tbody>";
+  const last = tot[tot.length-1] || [0,0]; const diff = last[1]-last[0];
+  const lastAbs = n-1; let miss = null; for (const [k,name] of LINES) { const d = (S.actuals[k]?.[lastAbs]||0)-(S.prior[k]?.[lastAbs]||0); if (!miss || Math.abs(d) > Math.abs(miss[1])) miss = [name,d] }
+  const gross = LINES.reduce((s,[k])=>s+Math.abs(S.prior[k]?.[lastAbs]||0),0), err = LINES.reduce((s,[k])=>s+Math.abs((S.actuals[k]?.[lastAbs]||0)-(S.prior[k]?.[lastAbs]||0)),0);
+  const acc = gross ? Math.max(0, 100 - err/gross*100) : 100;
+  $("vstats").innerHTML = kcard("Forecast accuracy, last week", acc.toFixed(0)+"%", acc>=90?pill("up","Good"):pill("down","Review"), "Line by line, week of "+short(dn(S.start)+7*lastAbs)) + kcard("Net cash vs forecast", (diff>0?"+":"")+money(diff,1), diff>=0?pill("up","Better"):pill("down","Worse"), "Last closed week") + kcard("Biggest miss", miss?esc(miss[0]):"–", miss?pill(miss[1]>=0?"up":"down",(miss[1]>0?"+":"")+money(miss[1],1)):"", "Last closed week") + kcard("Weeks closed", String(n), "", "Roll forward every Monday");
+  const F = forecast(null); const i = F.isAct.indexOf(false);
+  $("closehead").textContent = `Close the week of ${short(F.weeks[i])}`;
+  $("closeform").innerHTML = LINES.map(([k,name]) => `<label>${name}<input type="number" step="100" id="cl-${k}" value="${Math.round(F.L[k][i])}"></label>`).join("");
+}
+
+function renderPlanned() {
+  const list = S.planned.map((p,i)=>({...p,i})).sort((a,b)=>a.date<b.date?-1:1);
+  const inn = S.planned.filter(p=>p.amount>0).reduce((s,p)=>s+ +p.amount,0), out = S.planned.filter(p=>p.amount<0).reduce((s,p)=>s+ +p.amount,0);
+  $("pstats").innerHTML = kcard("Items", String(S.planned.length), "", "Scheduled") + kcard("Money in", money(inn,1), pill("up","In")) + kcard("Money out", money(out,1), pill("down","Out")) + kcard("Net effect", money(inn+out,1), "", "On the 13-week forecast");
+  $("ptable").innerHTML = list.map(p=>`<div class="it"><span class="ic">${esc(String(p.label).slice(0,1).toUpperCase())}</span><span class="tx">${esc(p.label)}<small>${short(dn(p.date))}</small></span><span class="amt ${p.amount<0?"bad":"good"}">${money(+p.amount)}</span><button class="danger" data-p="${p.i}" aria-label="Remove">Remove</button></div>`).join("") || `<p class="mute" style="padding:8px 0 14px">No planned items yet. Add one on the left.</p>`;
+}
+const SETTINGS = [
+  ["beginCash","Opening bank balance",1000],["covenant","Minimum cash balance",10000],["facility","Bank limit (cash credit)",10000],
+  ["drawn","Limit used at start",10000],["rate","Interest rate (0.1065 is 10.65%)",0.005],["tail","Small customers, collections per week",1000,"guess"],
+  ["slip","Days past terms for customers with no history",1,"guess"],["lag","Days after today that past-due invoices land",1,"guess"],
+  ["cushion","Cushion above minimum before auto-draw",10000,"guess"],["drawStep","Draw in multiples of",10000]
+];
+function renderSettings() {
+  const f = k => { const d = SETTINGS.find(x=>x[0]===k); return `<label><span>${d[1]} ${d[3]?'<span class="chip guess">guess</span>':""}</span><input type="number" step="${d[2]}" data-s="${k}" value="${S[k]}"></label>` };
+  const g = (t, body) => `<div class="card sgroup" style="padding:20px"><h3>${t}</h3>${body}</div>`;
+  $("sform").innerHTML =
+    g("Company", `<label>Company name<input type="text" data-s="company" value="${esc(S.company||"")}"></label><label>Forecast start (Monday of week 1)<input type="date" data-s="start" value="${esc(S.start)}"></label>${f("beginCash")}`) +
+    g("Minimum and bank limit", f("covenant")+f("facility")+f("drawn")+f("rate")) +
+    g("Forecast assumptions", f("tail")+f("slip")+f("lag")) +
+    g("Auto-draw", `<label class="switch"><input type="checkbox" id="autodraw" ${S.autoDraw?"checked":""}> Use the bank limit to stay above the minimum</label>${f("cushion")}${f("drawStep")}`);
+}
+
+/* ---------- import ---------- */
+const IMP = {
+  ar:{help:"Works with exports from Tally, Zoho Books, QuickBooks, Xero, FreshBooks and Sage, or any CSV with: invoice number, customer, invoice date, due date or terms, open balance.", cols:{id:["ref. no.","ref no","invoice number","invoice #","invoice no","invoicenumber","num","no.","invoice","number","doc","document"],customer:["party's name","party name","customer name","customer","client name","client","contact name","contactname","contact","name"],date:["invoice date","invoicedate","date issued","issue date","txn date","date"],due:["due on","due date","duedate","due"],terms:["payment terms","terms","payment terms label"],amount:["pending amount","open balance","balance due","balance","amount due","amountdue","invoiceamountdue","outstanding","open amount","due","total","amount"],memo:["memo","description","reference","note"]}},
+  ap:{help:"Works with A/P aging or bills exports from Tally, Zoho Books, QuickBooks, Xero, FreshBooks and Sage, or any CSV with: vendor, due date (or bill date), open balance.", cols:{vendor:["party's name","party name","vendor name","vendor","supplier name","supplier","payee","contact name","contactname","contact","name"],due:["due on","due date","duedate","due"],date:["bill date","date"],amount:["pending amount","open balance","balance due","balance","amount due","amountdue","outstanding","open amount","total","amount"],category:["category","account","type"]}},
+  planned:{help:"Columns: date, description, amount (negative for money out).", cols:{date:["date"],label:["description","label","item","name","memo"],amount:["amount","value"]}},
+  history:{help:"Columns: customer, invoice date, paid date, terms (optional). 13wcf works out each customer's average days to pay.", cols:{customer:["customer","client","name"],date:["invoice date","date","issued"],paid:["paid","paid date","payment date","date paid"],terms:["terms"]}}
+};
+function parseCSV(t) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i=0;i<t.length;i++) { const c = t[i];
+    if (q) { if (c==='"' && t[i+1]==='"') { f+='"'; i++ } else if (c==='"') q=false; else f+=c }
+    else if (c==='"') q=true; else if (c===","||c==="\t"||c===";") { row.push(f); f="" }
+    else if (c==="\n"||c==="\r") { if (c==="\r"&&t[i+1]==="\n") i++; row.push(f); f=""; if (row.some(x=>x.trim())) rows.push(row); row=[] }
+    else f+=c }
+  row.push(f); if (row.some(x=>x.trim())) rows.push(row);
+  return rows;
+}
+const toDate = s => { s = String(s).trim(); let m;
+  if (m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  if (m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/)) { const y = m[3].length===2?"20"+m[3]:m[3]; return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` } // day first
+  if (m = s.match(/^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{2,4})$/)) { const k = MON.findIndex(x=>x.toLowerCase()===m[2].toLowerCase())+1; if (k) return `${m[3].length===2?"20"+m[3]:m[3]}-${String(k).padStart(2,"0")}-${m[1].padStart(2,"0")}` }
+  return null };
+const toNum = s => { s = String(s).trim(); const neg = /^\(.*\)$/.test(s) || s.startsWith("-"); const n = parseFloat(s.replace(/[^0-9.]/g,"")); return isNaN(n) ? null : (neg?-n:n) };
+const toTerms = s => { s = String(s||"").toLowerCase(); if (/receipt|dor/.test(s)) return 0; const n = parseInt(s.replace(/\D/g,"")); return isNaN(n) ? null : n };
+let pending = null;
+function previewImport() {
+  const type = $("itype").value, spec = IMP[type]; const rows = parseCSV($("icsv").value);
+  if (rows.length < 2) { $("ipreview").innerHTML = `<p class="bad">Need a header row and at least one data row.</p>`; $("iapply").disabled = true; return }
+  const score = r => { const h = r.map(x=>x.trim().toLowerCase()); return Object.values(spec.cols).filter(al=>al.some(a=>h.includes(a))).length };
+  let hi = 0; for (let i=0;i<Math.min(rows.length,15);i++) if (score(rows[i]) > score(rows[hi])) hi = i;
+  const hdr = rows[hi].map(h=>h.trim().toLowerCase()); const map = {}; const used = new Set();
+  for (const [k,al] of Object.entries(spec.cols)) { for (const a of al) { const i = hdr.findIndex((h,i)=>h===a && !used.has(i)); if (i>=0) { map[k]=i; used.add(i); break } } }
+  for (const [k,al] of Object.entries(spec.cols)) if (map[k]==null) { const j = hdr.findIndex((h,i)=>!used.has(i) && al.some(a=>a.length>3 && h.includes(a))); if (j>=0) { map[k]=j; used.add(j) } }
+  const recs = [], bad = [];
+  rows.slice(hi+1).forEach((r,n) => { const g = k => map[k]!=null ? (r[map[k]]??"") : "";
+    if (/^\s*total/i.test(r[0]||"") || /^\s*total/i.test(g("customer")||g("vendor")||"")) return;
+    let o;
+    if (type==="ar") { const d = toDate(g("date")), du = toDate(g("due")); o = {id:g("id")||"ROW-"+(n+1), customer:g("customer").trim(), date:d||du, terms:toTerms(g("terms")) ?? (d&&du ? Math.max(0,dn(du)-dn(d)) : null), amount:toNum(g("amount")), memo:g("memo"), exclude:false} }
+    if (type==="ap") { const du = toDate(g("due")) || (toDate(g("date")) ? ds(dn(toDate(g("date")))+S.apTerms) : null); o = {vendor:g("vendor").trim(), due:du, amount:Math.abs(toNum(g("amount"))??NaN), category:g("category")||"Other"} }
+    if (type==="planned") o = {date:toDate(g("date")), label:g("label")||"Planned item", amount:toNum(g("amount"))};
+    if (type==="history") o = {customer:g("customer").trim(), date:toDate(g("date")), paid:toDate(g("paid")), terms:toTerms(g("terms"))};
+    const ok = Object.entries(o).every(([k,v]) => !["date","due","paid","amount","customer","vendor"].includes(k) || (v!==null && v!=="" && !Number.isNaN(v)));
+    (ok?recs:bad).push(n+2);
+    if (ok) recs[recs.length-1] = o; });
+  pending = {type, recs};
+  const miss = Object.keys(spec.cols).filter(k=>map[k]==null);
+  const keys = Object.keys(recs[0]||{}).filter(k=>k!=="exclude");
+  $("ipreview").innerHTML = `<p class="${recs.length?"good":"bad"}">${recs.length} rows ready${bad.length?`, ${bad.length} skipped (rows ${bad.slice(0,8).join(", ")}${bad.length>8?"…":""})`:""}.${miss.length?` Not in this file (optional or worked out): ${miss.join(", ")}.`:""}</p>` +
+    (recs.length ? `<table><thead><tr>${keys.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${recs.slice(0,8).map(o=>`<tr>${keys.map(k=>`<td>${esc(o[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "");
+  $("iapply").disabled = !recs.length;
+}
+function applyImport() {
+  if (!pending) return; const {type, recs} = pending; const rep = $("imode").value === "replace";
+  change(() => {
+    if (type==="history") {
+      const g = {}; for (const r of recs) { (g[r.customer] ||= []).push(r) }
+      for (const [name, list] of Object.entries(g)) {
+        const avg = Math.round(list.reduce((s,r)=>s+(dn(r.paid)-dn(r.date)),0)/list.length);
+        const c = custOf(name); if (c) { c.dtp = avg; c.paid = list.length } else S.customers.push({name, terms:list[0].terms??30, tier:"Named", dtp:avg, paid:list.length});
+      }
+    } else {
+      if (type==="ar") for (const r of recs) if (!custOf(r.customer)) S.customers.push({name:r.customer, terms:r.terms??30, tier:"Named", dtp:null, paid:0});
+      const key = type;
+      S[key] = rep ? recs : S[key].concat(recs);
+    }
+    S.isSample = false;
+    if (importSource) (S.sync ||= {})[importSource.id] = {when:stamp(), what:`${recs.length} ${type==="ap"?"bills":"invoices"} from an export file.`};
+  });
+  importSource = null;
+  toast(`Imported ${recs.length} rows`); pending = null; $("iapply").disabled = true; $("ipreview").innerHTML = ""; $("icsv").value = "";
+}
+
+
+/* ---------- connections ---------- */
+const PROVIDERS = [
+  {id:"tally", name:"TallyPrime", mark:"T", color:"#3b4fd8", live:null, fileOnly:true,
+   how:"Outstandings → Receivables → Export to Excel, then save as CSV. For bills you owe: Outstandings → Payables."},
+  {id:"zoho", name:"Zoho Books", mark:"Z", color:"#d6336c", live:null,
+   how:"Sales → Invoices → menu → Export Invoices (CSV). For bills: Purchases → Bills → Export."},
+  {id:"qbo", name:"QuickBooks Online", mark:"QB", color:"#0e9f8e", live:null,
+   how:"Reports → A/R Aging Detail → Export to CSV. For bills: A/P Aging Detail."},
+  {id:"xero", name:"Xero", mark:"X", color:"#3b82f6", live:null,
+   how:"Reports → Aged Receivables Detail → Export → CSV. For bills: Aged Payables Detail."},
+  {id:"fresh", name:"FreshBooks", mark:"FB", color:"#5c7cfa", live:null,
+   how:"Reports → Invoice Details or Accounts Aging → Export → CSV."},
+  {id:"sage", name:"Sage", mark:"S", color:"#00a651", live:null,
+   how:"Reports → Aged Debtors / Aged Creditors → Export → CSV."},
+  {id:"bank", name:"Bank or spreadsheet", mark:"B", color:"#5f6680", live:null, fileOnly:true,
+   how:"Any CSV with a header row: invoices, bills or planned items."}
+];
+let pickFor = null;
+function renderConnections() {
+  $("conns").innerHTML = PROVIDERS.map(p => { const st = S.sync?.[p.id];
+    return `<div class="panel conn" data-p="${p.id}">
+      <div class="hd"><span class="mark" style="background:${p.color}">${p.mark}</span><h3>${p.name}</h3>
+      <span class="st chip ${st?"ok":""}">${st ? (st.live?"Synced ":"Imported ") + esc(st.when) : "Not connected"}</span></div>
+      ${st ? `<p>${esc(st.what)}</p>` : ""}
+      <p>${p.how}</p>
+      <div class="row">
+        ${p.live ? `<button class="pri" data-act="sync">${st?"Sync again":"Sync live"}</button>` : ""}
+        <button data-act="file" data-t="ar">Import invoices</button>
+        <button data-act="file" data-t="ap">Import bills</button>
+      </div>
+      ${p.live || p.fileOnly ? "" : `<p class="mute">Live sync is coming. The export file works today.</p>`}
+    </div>` }).join("");
+}
+const stamp = () => { const d = new Date(); return d.getDate() + " " + MON[d.getMonth()] + ", " + d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) };
+$("conns").addEventListener("click", e => { const b = e.target.closest("button[data-act]"); if (!b) return; const p = PROVIDERS.find(p=>p.id===b.closest("[data-p]").dataset.p);
+  if (b.dataset.act==="file") { pickFor = {p, t:b.dataset.t}; $("cfile").value = ""; $("cfile").click() } });
+$("cfile").addEventListener("change", async e => { const f = e.target.files[0]; if (!f || !pickFor) return;
+  $("itype").value = pickFor.t; $("icsv").value = await f.text(); $("imode").value = "replace"; importSource = pickFor.p;
+  location.hash = "import"; setTimeout(previewImport, 0) });
+let importSource = null;
+
+/* ---------- routing and render ---------- */
+const VIEWS = ["dashboard","forecast","scenarios","customers","variance","planned","connections","import","settings"];
+const R = {dashboard:renderDashboard, forecast:renderForecast, scenarios:renderScenarios, customers:renderCustomers, variance:renderVariance, planned:renderPlanned, connections:renderConnections, settings:renderSettings, import:()=>{$("ihelp").textContent = IMP[$("itype").value].help}};
+const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "dashboard" };
+function render() {
+  const v = view();
+  VIEWS.forEach(k => $("v-"+k).hidden = k !== v);
+  document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href")==="#"+v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $("undo").disabled = !hist.length;
+  $("coname").textContent = S.company || "My company"; $("syncinfo").textContent = S.isSample ? "Sample data" : (Object.values(S.sync||{}).length ? "Last sync " + Object.values(S.sync).map(x=>x.when).sort().pop() : "Your data");
+  $("samplenote").hidden = !S.isSample;
+  { const w0 = dn(S.start) + 7*Math.max(0,S.closed-2); $("crumb").textContent = document.querySelector('#nav a[href="#'+v+'"]')?.textContent || "";
+    $("rangepill").textContent = short(w0) + " – " + short(w0+90) + ", 13 weeks"; $("basispill").textContent = S.basis==="actual" ? "Actual days to pay" : "Invoice terms";
+    $("avatar").textContent = (S.company||"My company").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(); }
+  R[v]();
+}
+addEventListener("hashchange", render);
+const ro = new ResizeObserver(() => { if (view()==="dashboard") drawDash(); if (view()==="scenarios" && scnSeries) drawChart($("chart2"), scnSeries.series, scnSeries.F) });
+ro.observe(document.querySelector("main"));
+
+/* ---------- theme ---------- */
+const setTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; try{ localStorage.setItem("13wcf-demo-theme", t) }catch(e){} [...$("theme").children].forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===t)); drawDash?.(); if (view()==="scenarios" && scnSeries) drawChart($("chart2"), scnSeries.series, scnSeries.F) };
+{ let t = null; try{ t = localStorage.getItem("13wcf-demo-theme") }catch(e){} if (t !== null) setTheme(t); else [...$("theme").children].forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===(document.documentElement.dataset.theme||""))) }
+$("theme").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.v) });
+
+/* ---------- events ---------- */
+$("charttab").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { chartMode = b.dataset.v; renderDashboard() } });
+$("undo").addEventListener("click", () => { if (!hist.length) return; S = JSON.parse(hist.pop()); persist(); render(); toast("Undone") });
+$("basis").addEventListener("click", e => { const b = e.target.closest("button"); if (b) change(()=>S.basis = b.dataset.v) });
+$("fscn").addEventListener("change", renderForecast);
+$("ftable").addEventListener("click", e => { const b = e.target.closest("button.open"); if (b) { showBehind(b.dataset.k, +b.dataset.i); $("behind").scrollIntoView({block:"nearest"}) } });
+$("copycsv").addEventListener("click", async () => { try { await navigator.clipboard.writeText(csvOf()); toast("Forecast copied as CSV") } catch(e) { toast("Copy was blocked by the browser") } });
+$("addscn").addEventListener("click", () => change(() => S.scenarios.push({id:"s"+Date.now(), name:"New scenario", on:true, adj:[clone(ADJ.delay.d)]})));
+$("scnlist").addEventListener("click", e => { const b = e.target.closest("button[data-act]"); if (!b) return; const si = +b.closest("[data-s]").dataset.s;
+  if (b.dataset.act==="del") change(()=>S.scenarios.splice(si,1));
+  if (b.dataset.act==="rm") { const ai = +b.closest("[data-a]").dataset.a; change(()=>S.scenarios[si].adj.splice(ai,1)) } });
+$("scnlist").addEventListener("change", e => { const t = e.target; const box = t.closest("[data-s]"); if (!box) return; const s = S.scenarios[+box.dataset.s];
+  if (t.dataset.f==="name") change(()=>s.name = t.value || "Untitled scenario");
+  else if (t.dataset.f==="on") change(()=>s.on = t.checked);
+  else if (t.dataset.f==="newadj" && t.value) { const d = clone(ADJ[t.value].d); if (d.t==="lose") d.who = S.customers[0]?.name||""; change(()=>s.adj.push(d)) }
+  else if (t.dataset.k) { const a = s.adj[+t.closest("[data-a]").dataset.a]; change(()=>a[t.dataset.k] = t.type==="number" ? +t.value : t.value) } });
+$("ctable").addEventListener("change", e => { const c = custOf(e.target.dataset.c); if (!c) return; change(()=>{ const v = e.target.value; c.dtp = v==="" ? null : +v; if (v!=="" && c.paid<3) c.paid = 3 }) });
+$("closewk").addEventListener("click", () => {
+  const F = forecast(null); const i = F.isAct.indexOf(false); const abs = F.firstAbs + i;
+  change(() => { for (const [k] of LINES) { S.prior[k] ||= []; S.actuals[k] ||= []; S.prior[k][abs] = Math.round(F.L[k][i]); S.actuals[k][abs] = +$("cl-"+k).value || 0 } S.closed += 1 });
+  toast("Week closed. Forecast rolled forward one week.");
+});
+$("padd").addEventListener("click", () => { const d = $("p-date").value, l = $("p-label").value.trim(), a = +$("p-amt").value;
+  if (!d || !a) { toast("Add a date and a non-zero amount"); return }
+  change(()=>S.planned.push({date:d, label:l||"Planned item", amount:a})); $("p-label").value = ""; $("p-amt").value = "" });
+$("ptable").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) change(()=>S.planned.splice(+b.dataset.p,1)) });
+$("sform").addEventListener("change", e => { const t = e.target;
+  if (t.id==="autodraw") return change(()=>S.autoDraw = t.checked);
+  const k = t.dataset.s; if (!k) return;
+  if (k==="company") change(()=>S.company = t.value.trim()); else if (k==="start") { if (t.value) change(()=>S.start = t.value) } else if (t.value!=="") change(()=>S[k] = +t.value) });
+$("reset").addEventListener("click", () => { change(()=>{ const keep = S.savedAt; S = clone(SAMPLE); S.savedAt = keep }); toast("Back to the sample company. Undo to get your data back.") });
+$("itype").addEventListener("change", () => { $("ihelp").textContent = IMP[$("itype").value].help; pending = null; $("iapply").disabled = true; $("ipreview").innerHTML = "" });
+$("ifile").addEventListener("change", async e => { const f = e.target.files[0]; if (f) { $("icsv").value = await f.text(); previewImport() } });
+$("iprev").addEventListener("click", previewImport);
+$("iapply").addEventListener("click", applyImport);
+
+$("dlcsv").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csvOf()], {type:"text/csv"})); a.download = "13wcf-forecast.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1e3) });
+
+render();
+}
+</script>
+</body>
+</html>
