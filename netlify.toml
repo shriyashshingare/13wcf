@@ -1,0 +1,4 @@
+# The site is plain, finished files: nothing to build, publish the repository root.
+[build]
+  publish = "."
+  command = ""
