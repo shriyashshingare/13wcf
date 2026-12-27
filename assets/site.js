@@ -26,6 +26,16 @@ function chart(box, c, terms, real, sel, dark) {
 }
 const redraw = (box, fn) => { let last = 0; new ResizeObserver(() => { if (box.clientWidth !== last) { last = box.clientWidth; fn(); } }).observe(box); fn(); };
 
+// Phones: the menu button opens the page links
+const menu = $("menu");
+if (menu) {
+  const open = on => menu.setAttribute("aria-expanded", on);
+  menu.hidden = !matchMedia("(max-width:980px)").matches;
+  matchMedia("(max-width:980px)").addEventListener("change", e => { menu.hidden = !e.matches; open(false); });
+  menu.addEventListener("click", () => open(menu.getAttribute("aria-expanded") !== "true"));
+  $("nav").addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+  document.querySelector("header").addEventListener("keydown", e => { if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { open(false); menu.focus(); } });
+}
 // Industry page: 13 weeks, each opens to the bills behind it
 const data = $("case-data");
 if (data && $("chart")) {
@@ -51,7 +61,7 @@ if (data && $("slip")) {
   const show = () => {
     const s = +$("slip").value, real = balance(c, r => r[0] === c.big ? r[2] + s : r[3]), lo = lowest(real), gap = c.floor - real[lo];
     $("slip-out").textContent = s === 0 ? "on time" : s + (s === 1 ? " week late" : " weeks late");
-    $("slip-low").textContent = lakh(real[lo]);
+    $("slip").setAttribute("aria-valuetext", $("slip-out").textContent); $("slip-low").textContent = lakh(real[lo]);
     $("slip-low").className = "big" + (gap > 0 ? " hot" : "");
     $("slip-say").textContent = `in week ${lo + 1}. ` + (gap > 0 ? `That is ${lakh(gap)} under the safety line.` : "Cash stays above the safety line in every week.");
     chart($("slip-chart"), c, terms, real, null, true);
@@ -65,6 +75,7 @@ if ($("sales")) {
   const show = () => {
     const cr = +$("sales").value, d = +$("days").value, cash = cr * 100 / 365 * d;
     $("sales-out").textContent = "Rs " + cr + " crore"; $("days-out").textContent = d + (d === 1 ? " day" : " days");
+    for (const k of ["sales", "days"]) $(k).setAttribute("aria-valuetext", $(k + "-out").textContent);
     $("cash").textContent = lakh(cash, 1); $("save").textContent = lakh(cash * RATE, 1);
   };
   $("sales").addEventListener("input", show); $("days").addEventListener("input", show); show();

@@ -11,15 +11,14 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f5fa,#0d1222);--panel:light-dark(#ffffff,#151b30);--panel2:light-dark(#f0f2f8,#1c2440);
 --line:light-dark(#e3e6ef,#283152);--grid:light-dark(#eceef5,#222a47);--ink:light-dark(#141a33,#eef1fb);--mute:light-dark(#5f6680,#9aa3c2);
---blue:light-dark(#3b4fd8,#5465ff);--bink:light-dark(#3b4fd8,#aab4ff);--blue2:light-dark(#eef0ff,#232c5c);--teal:light-dark(#0e9f8e,#3fc6b4);--yel:light-dark(#b7791f,#f2c94c);--red:light-dark(#d93a22,#ff6b55);--act:light-dark(#f3f5fb,#192038)}
+--blue:light-dark(#3b4fd8,#4f60fa);--bink:light-dark(#3b4fd8,#aab4ff);--blue2:light-dark(#eef0ff,#232c5c);--teal:light-dark(#0a7366,#3fc6b4);--yel:light-dark(#8a5a10,#f2c94c);--red:light-dark(#c22c17,#ff6b55);--act:light-dark(#f3f5fb,#192038)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1,h2{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(26px,3.2vw,36px);font-weight:700}
-h2{font-size:clamp(22px,2.4vw,28px);font-weight:700}
-h3{font-size:16px;font-weight:600}
+h2{font-size:16px;font-weight:600}
 a{color:var(--bink)}
 .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
 aside{position:sticky;top:0;height:100vh;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px}
@@ -46,7 +45,7 @@ main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1280px;width:100%}
 .good{color:var(--teal)}.warn{color:var(--yel)}.bad{color:var(--red)}
 .lede{color:var(--mute);margin:8px 0 22px;max-width:70ch}
 .chartbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 10px 6px;margin:16px 0}
-.chartbox h3{padding:0 10px 6px}
+.chartbox h2{padding:0 10px 6px}
 svg text{font:12.5px "Inter",sans-serif;fill:var(--mute)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 12px 10px;font-size:13.5px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
@@ -117,7 +116,7 @@ label{display:grid;gap:5px;font-size:13.5px;color:var(--mute)}
 .kpi b{font:700 clamp(20px,2.2vw,26px)/1.15 "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
 .kpi svg{width:100%;height:36px}
 .cardhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 10px 8px}
-.cardhd h3{padding:0}
+.cardhd h2{padding:0}
 .g3b{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .list .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.list .it:last-child{border:0}
 .list .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--blue2);color:var(--bink)}
@@ -158,7 +157,7 @@ label.inline{display:flex;align-items:center;gap:8px}
 .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.steps span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}.steps span.on{background:var(--blue2);color:var(--bink);border-color:transparent;font-weight:600}
 .drop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;display:grid;justify-items:center;gap:4px;cursor:pointer;background:var(--panel2);text-align:center}
 .drop:hover{border-color:var(--blue)}.drop b{color:var(--bink);font-size:15px}.drop input{position:absolute;width:1px;height:1px;opacity:0}
-.sgroup{display:grid;gap:14px;align-content:start}.sgroup h3{margin-bottom:2px}
+.sgroup{display:grid;gap:14px;align-content:start}.sgroup h2{margin-bottom:2px}
 button.dangerbtn{color:var(--red);border-color:var(--red);background:transparent}
 .theme{width:100%}.theme button{flex:1;min-height:34px;padding:4px 8px;font-size:13px}
 table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
@@ -166,16 +165,17 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px;gap:8px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;overflow-x:auto;order:3;flex-basis:100%}nav a{flex:none}.side-foot{margin:0 0 0 auto;display:flex;gap:8px;align-items:center}.theme{width:auto}.co{display:none}}
 @media(max-width:600px){table{font-size:12.5px}th,td{padding:7px}.topbar .pill{display:none}.kpi{padding:14px;border-radius:16px}.kpis,.kpis4{gap:10px}}
 @media(prefers-reduced-motion:no-preference){nav a,button{transition:background .15s}}
-.btnlink{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}td button.open{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}td button.open:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#behind{margin-top:16px;padding:18px 20px}#behind table{max-width:640px}</style>
+.btnlink{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}td button.open{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}td button.open:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#behind{margin-top:16px;padding:18px 20px}#behind table{max-width:640px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:absolute;left:12px;top:-80px;z-index:20}.skip:focus{top:12px}main:focus{outline:none}.scroll:focus-visible,.drop:focus-within,input[type=date]:focus-within{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:340px){aside{padding:10px 8px}.actions{gap:4px}.btnlink{padding:8px 9px;font-size:14px}}</style>
 </head>
 <body>
+<button type="button" class="skip" id="skip">Skip to the main content</button>
 <div class="app"><aside>
   <a class="logo" href="index.html" title="Back to 13wcf.com"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#3b4fd8"/><path d="M5 17c3-4 6-4 9 0s6 4 9 0 2-2 3-1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>13wcf</a>
-  <nav id="nav"><a href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</a><a href="#forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>13-week forecast</a><a href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>Scenarios</a><a href="#customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a4 4 0 0 0 0-8M22 21a7 7 0 0 0-5-6.7"/></svg>Customers</a><a href="#variance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Plan vs actual</a><a href="#planned"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Planned items</a><a href="#connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Connections</a><a href="#import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Import CSV</a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></nav>
+  <nav id="nav" aria-label="Demo screens"><a href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</a><a href="#forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>13-week forecast</a><a href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>Scenarios</a><a href="#customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a4 4 0 0 0 0-8M22 21a7 7 0 0 0-5-6.7"/></svg>Customers</a><a href="#variance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Plan vs actual</a><a href="#planned"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Planned items</a><a href="#connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Connections</a><a href="#import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Import CSV</a><a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></nav>
   <div class="side-foot"><span class="seg theme" id="theme" role="group" aria-label="Theme"><button data-v="light" title="Light">Light</button><button data-v="dark" title="Dark">Dark</button><button data-v="" title="Follow system">Auto</button></span><div class="co"><b id="coname">Sample Components</b><span id="syncinfo">Sample data</span></div>
   <div class="actions"><button id="undo" title="Undo last change">Undo</button><button id="save" hidden>Save</button><a class="btnlink" href="index.html">Back to website</a></div></div>
 </aside>
-<main>
+<main id="main" tabindex="-1">
 <div class="topbar"><span class="crumb" id="crumb">Dashboard</span><span class="pill" id="rangepill"></span><span class="pill" id="basispill"></span><span class="avatar" id="avatar" title="Company"></span></div>
 <p class="sample" id="samplenote">Sample data for a made-up component maker. Import your own bills on the Connections page: they stay in this browser and are not sent to us.</p>
 
@@ -187,13 +187,13 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
     <div class="kpis" id="figs"></div>
   </div>
   <div class="chartbox">
-    <div class="cardhd"><h3 id="charttitle">Cash balance</h3><span class="seg" id="charttab"><button data-v="bal" aria-pressed="true">Balance</button><button data-v="flow" aria-pressed="false">In vs out</button></span></div>
+    <div class="cardhd"><h2 id="charttitle">Cash balance</h2><span class="seg" id="charttab" role="group" aria-label="Chart shows"><button data-v="bal" aria-pressed="true">Balance</button><button data-v="flow" aria-pressed="false">In vs out</button></span></div>
     <svg id="chart" width="100%" height="320" role="img" aria-label="Cash by week"></svg><div class="legend" id="legend"></div>
   </div>
   <div class="grid g3b">
-    <div class="panel"><h3>Where cash goes</h3><div id="donut"></div></div>
-    <div class="panel"><h3>Upcoming payments</h3><div id="upcoming" class="list"></div></div>
-    <div class="panel"><h3>Needs attention</h3><div id="watch" class="watch" style="margin-top:6px"></div></div>
+    <div class="panel"><h2>Where cash goes</h2><div id="donut"></div></div>
+    <div class="panel"><h2>Upcoming payments</h2><div id="upcoming" class="list"></div></div>
+    <div class="panel"><h2>Needs attention</h2><div id="watch" class="watch" style="margin-top:6px"></div></div>
   </div>
 </section>
 
@@ -207,7 +207,7 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
       <label class="inline">Scenario<select id="fscn"></select></label>
       <span class="legend-dots"><span><i class="dot act"></i>Actual</span><span><i class="dot fc"></i>Forecast</span><span><i class="dot br"></i>Below minimum</span></span>
     </div>
-    <div class="scroll"><table id="ftable" class="ftable"></table></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="13-week forecast table"><table id="ftable" class="ftable"></table></div>
   </div>
   <div class="card" id="behind" hidden aria-live="polite"></div>
   <p class="note">Click any underlined number to see the bills behind it. Bank limit draws appear only when auto-draw is on in Settings. Interest uses the drawn balance at the start of the forecast.</p>
@@ -217,26 +217,26 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
   <div class="pagehd"><div><h1>Scenarios</h1><p class="lede">Each scenario starts from the base forecast and layers changes on top. Switch on the ones to compare on the dashboard.</p></div>
     <div class="actions"><button id="addscn" class="pri">+ New scenario</button></div></div>
   <div class="card">
-    <div class="cardhd"><h3>Ending cash, base vs scenarios</h3></div>
+    <div class="cardhd"><h2>Ending cash, base vs scenarios</h2></div>
     <svg id="chart2" width="100%" height="300" role="img" aria-label="Scenario comparison"></svg><div class="legend" id="legend2"></div>
   </div>
   <div class="grid g2" id="scnlist" style="margin-top:16px"></div>
-  <div class="card" style="margin-top:16px"><div class="cardhd"><h3>Side by side</h3></div><div class="scroll"><table id="scntable"></table></div></div>
+  <div class="card" style="margin-top:16px"><div class="cardhd"><h2>Side by side</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Scenarios side by side"><table id="scntable"></table></div></div>
 </section>
 
 <section id="v-customers" hidden>
   <div class="pagehd"><div><h1>Customers</h1><p class="lede">Ranked by the cash they bring in over the next 13 weeks. Days to pay comes from the last 12 months of paid invoices; you can override it.</p></div></div>
   <div class="kpis4" id="cstats"></div>
-  <div class="card"><div class="cardhd"><h3>How long each customer really takes</h3><span class="legend-dots"><span><i class="dot" style="background:var(--teal)"></i>On terms</span><span><i class="dot" style="background:var(--yel)"></i>6 to 14 days late</span><span><i class="dot" style="background:var(--red)"></i>15+ days late</span><span><i class="tick"></i>Invoice terms</span></span></div><div id="dtpbars"></div></div>
-  <div class="card" style="margin-top:16px"><div class="scroll"><table id="ctable"></table></div></div>
+  <div class="card"><div class="cardhd"><h2>How long each customer really takes</h2><span class="legend-dots"><span><i class="dot" style="background:var(--teal)"></i>On terms</span><span><i class="dot" style="background:var(--yel)"></i>6 to 14 days late</span><span><i class="dot" style="background:var(--red)"></i>15+ days late</span><span><i class="tick"></i>Invoice terms</span></span></div><div id="dtpbars"></div></div>
+  <div class="card" style="margin-top:16px"><div class="scroll" tabindex="0" role="region" aria-label="Customer table"><table id="ctable"></table></div></div>
 </section>
 
 <section id="v-variance" hidden>
   <div class="pagehd"><div><h1>Plan vs actual</h1><p class="lede">How the forecast compared with what the bank shows. Each Monday, enter last week's bank figures and the forecast rolls forward one week.</p></div></div>
   <div class="kpis4" id="vstats"></div>
-  <div class="card"><div class="cardhd"><h3>Forecast vs bank, recent weeks</h3></div><div class="scroll"><table id="vtable"></table></div></div>
+  <div class="card"><div class="cardhd"><h2>Forecast vs bank, recent weeks</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Forecast against bank table"><table id="vtable"></table></div></div>
   <div class="card" style="margin-top:16px">
-    <div class="cardhd"><div><h3 id="closehead">Close the next week</h3><p class="mute" style="margin:4px 0 0">Prefilled with the forecast. Change each line to what actually cleared the bank.</p></div></div>
+    <div class="cardhd"><div><h2 id="closehead">Close the next week</h2><p class="mute" style="margin:4px 0 0">Prefilled with the forecast. Change each line to what actually cleared the bank.</p></div></div>
     <div class="grid g4" id="closeform" style="margin:8px 10px 14px"></div>
     <div style="padding:0 10px 10px"><button id="closewk" class="pri">Close week and roll forward</button></div>
   </div>
@@ -246,13 +246,13 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
   <div class="pagehd"><div><h1>Planned items</h1><p class="lede">Cash you expect that isn't in invoices, bills, wages or orders yet: a loan, an asset sale, a big purchase. Negative amounts are money going out.</p></div></div>
   <div class="kpis4" id="pstats"></div>
   <div class="grid g2b">
-    <div class="card"><div class="cardhd"><h3>Add an item</h3></div>
+    <div class="card"><div class="cardhd"><h2>Add an item</h2></div>
       <div class="grid" id="pform" style="padding:0 10px 10px">
         <label>Description<input id="p-label" placeholder="New machine"></label>
         <div class="row"><label style="flex:1">Date<input id="p-date" type="date" value="2027-01-22"></label><label style="flex:1">Amount<input id="p-amt" type="number" step="1000" placeholder="-2500000"></label></div>
         <button id="padd" class="pri">Add item</button>
       </div></div>
-    <div class="card"><div class="cardhd"><h3>Scheduled</h3></div><div id="ptable" class="list" style="padding:0 10px"></div></div>
+    <div class="card"><div class="cardhd"><h2>Scheduled</h2></div><div id="ptable" class="list" style="padding:0 10px"></div></div>
   </div>
 </section>
 
@@ -288,13 +288,13 @@ table:not(.ftable) tbody tr:hover td{background:var(--panel2)}
   <div class="pagehd"><div><h1>Settings</h1><p class="lede">Items marked guess are assumptions, not from your data. Check them.</p></div></div>
   <div id="sform" class="grid g2"></div>
   <div class="card" style="margin-top:16px;padding:20px">
-    <h3>Reset</h3>
+    <h2>Reset</h2>
     <p class="mute">Go back to the sample company. You can undo this.</p>
     <button id="reset" class="dangerbtn">Reset to sample data</button>
   </div>
 </section>
 </main></div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <script type="application/json" id="state">null</script>
 <script>
@@ -782,7 +782,8 @@ let S = clone(SAMPLE);
 for (const c of [embedded, local]) if (c && c.start && (c.savedAt||0) >= (S.savedAt||0)) S = c;
 const hist = [];
 const persist = () => { S.savedAt = Date.now(); try{ localStorage.setItem("13wcf-demo-v1", JSON.stringify(S)) }catch(e){} };
-const change = fn => { hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); fn(); persist(); render(); };
+const change = fn => { hist.push(JSON.stringify(S)); if (hist.length > 50) hist.shift(); const a = document.activeElement, box = a.parentElement?.closest("[id]"), all = () => [...box.querySelectorAll("a,button,input,select,textarea")], at = box ? all().indexOf(a) : -1; fn(); persist(); render();
+  if (!a.isConnected && at >= 0) { const l = all(); (l[at] || l[l.length-1])?.focus({preventScroll:true}); } }; // redrawing a list keeps the keyboard where it was
 
 /* ---------- helpers ---------- */
 const DAY = 864e5;
@@ -989,7 +990,7 @@ function forecastTable(F) {
   const hd = `<thead><tr><th>Week of</th>${F.weeks.map((d,i)=>`<th class="${F.isAct[i]?"act":""}">${short(d)}<br><span class="wk ${F.isAct[i]?"a":""}">${F.isAct[i]?"Actual":"Forecast"}</span></th>`).join("")}<th>13-wk total</th></tr></thead>`;
   const td = (v,i,extra="") => `<td class="${F.isAct[i]?"act":""} ${v<0?"neg":""} ${extra}">${cell(v)}</td>`;
   const row = (name, arr, cls="", total=true) => `<tr class="${cls}"><td>${name}</td>${arr.map((v,i)=>td(v,i)).join("")}<td>${total?cell(arr.reduce((a,b)=>a+b,0)):""}</td></tr>`;
-  const line = (k, n) => `<tr><td>${n}</td>${F.L[k].map((v,i)=> F.isAct[i] || !v ? td(v,i) : `<td class="${v<0?"neg":""}"><button class="open" data-k="${k}" data-i="${i}" aria-label="${n}, week of ${short(F.weeks[i])}: show the bills">${cell(v)}</button></td>`).join("")}<td>${cell(F.L[k].reduce((a,b)=>a+b,0))}</td></tr>`;
+  const line = (k, n) => `<tr><td>${n}</td>${F.L[k].map((v,i)=> F.isAct[i] || !v ? td(v,i) : `<td class="${v<0?"neg":""}"><button class="open" data-k="${k}" data-i="${i}" aria-label="${cell(v)}, ${n}, week of ${short(F.weeks[i])}: show the bills">${cell(v)}</button></td>`).join("")}<td>${cell(F.L[k].reduce((a,b)=>a+b,0))}</td></tr>`;
   const sec = t => `<tr class="sec"><td>${t}</td>${"<td></td>".repeat(F.N+1)}</tr>`;
   let b = row("Beginning cash", r.begin, "", false);
   b += sec("Cash in"); for (const [k,n,sg] of LINES) if (sg===1) b += line(k, n);
@@ -1009,7 +1010,7 @@ let openF = null;
 function showBehind(k, i) {
   const its = openF.items[k].filter(it => it.i === i).sort((a,b) => a.d-b.d || b.v-a.v), n = LINES.find(l => l[0]===k)[1];
   $("behind").hidden = false;
-  $("behind").innerHTML = `<h3>${n}, week of ${short(openF.weeks[i])}: ${money(openF.L[k][i])}</h3><div class="scroll"><table><thead><tr><th>What</th><th>Expected</th><th>Amount</th></tr></thead><tbody>${its.map(it=>`<tr><td>${esc(it.label)}</td><td>${short(it.d)}</td><td>${cell(it.v)}</td></tr>`).join("")}</tbody></table></div><p class="mute" style="margin:10px 0 0">${k==="ar"||k==="contracts" ? (S.basis==="actual" ? "Dates use each customer's actual days to pay. Change them on the Customers page." : "Dates use the bill terms.") : k==="tail" ? "A weekly estimate for small customers. Change it in Settings." : "Dates come from your bills and planned items."}</p>`;
+  $("behind").innerHTML = `<h2>${n}, week of ${short(openF.weeks[i])}: ${money(openF.L[k][i])}</h2><div class="scroll"><table><thead><tr><th>What</th><th>Expected</th><th>Amount</th></tr></thead><tbody>${its.map(it=>`<tr><td>${esc(it.label)}</td><td>${short(it.d)}</td><td>${cell(it.v)}</td></tr>`).join("")}</tbody></table></div><p class="mute" style="margin:10px 0 0">${k==="ar"||k==="contracts" ? (S.basis==="actual" ? "Dates use each customer's actual days to pay. Change them on the Customers page." : "Dates use the bill terms.") : k==="tail" ? "A weekly estimate for small customers. Change it in Settings." : "Dates come from your bills and planned items."}</p>`;
 }
 function renderForecast() {
   const sel = $("fscn"); const v = sel.value;
@@ -1034,18 +1035,18 @@ function csvOf() {
 }
 
 const ADJ = {
-  delay:{label:"Customer pays later", f:a=>`<select data-k="who">${["All customers",...S.customers.map(c=>c.name)].map(n=>`<option ${n===a.who?"selected":""}>${esc(n)}</option>`).join("")}</select> pays <input data-k="days" type="number" style="width:6em" value="${esc(a.days)}"> days later`, d:{t:"delay",who:"All customers",days:15}},
-  lose:{label:"Lose a customer", f:a=>`Lose <select data-k="who">${S.customers.map(c=>`<option ${c.name===a.who?"selected":""}>${esc(c.name)}</option>`).join("")}</select> for bills from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"lose",who:"",from:"2027-02-01"}},
-  hire:{label:"Hire people", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> costing <input data-k="monthly" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"hire",label:"New hires",monthly:300000,from:"2027-02-01"}},
-  cut:{label:"Cut spending", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> saving <input data-k="monthly" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" type="date" value="${esc(a.from)}">`, d:{t:"cut",label:"Pause overtime",monthly:200000,from:"2027-01-15"}},
-  growth:{label:"Small-customer sales change", f:a=>`Small-customer collections change by <input data-k="pct" type="number" style="width:6em" value="${esc(a.pct)}"> %`, d:{t:"growth",pct:10}},
-  once:{label:"One-off cash item", f:a=>`<input data-k="label" value="${esc(a.label)}" style="width:10em"> of <input data-k="amount" type="number" step="1000" style="width:8em" value="${esc(a.amount)}"> on <input data-k="date" type="date" value="${esc(a.date)}">`, d:{t:"once",label:"New machine",amount:-2500000,date:"2027-02-08"}}
+  delay:{label:"Customer pays later", f:a=>`<select data-k="who" aria-label="Customer">${["All customers",...S.customers.map(c=>c.name)].map(n=>`<option ${n===a.who?"selected":""}>${esc(n)}</option>`).join("")}</select> pays <input data-k="days" aria-label="Days later" type="number" style="width:6em" value="${esc(a.days)}"> days later`, d:{t:"delay",who:"All customers",days:15}},
+  lose:{label:"Lose a customer", f:a=>`Lose <select data-k="who" aria-label="Customer">${S.customers.map(c=>`<option ${c.name===a.who?"selected":""}>${esc(c.name)}</option>`).join("")}</select> for bills from <input data-k="from" aria-label="From date" type="date" value="${esc(a.from)}">`, d:{t:"lose",who:"",from:"2027-02-01"}},
+  hire:{label:"Hire people", f:a=>`<input data-k="label" aria-label="Name" value="${esc(a.label)}" style="width:10em"> costing <input data-k="monthly" aria-label="Amount a month" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" aria-label="From date" type="date" value="${esc(a.from)}">`, d:{t:"hire",label:"New hires",monthly:300000,from:"2027-02-01"}},
+  cut:{label:"Cut spending", f:a=>`<input data-k="label" aria-label="Name" value="${esc(a.label)}" style="width:10em"> saving <input data-k="monthly" aria-label="Amount a month" type="number" step="1000" style="width:8em" value="${esc(a.monthly)}"> a month from <input data-k="from" aria-label="From date" type="date" value="${esc(a.from)}">`, d:{t:"cut",label:"Pause overtime",monthly:200000,from:"2027-01-15"}},
+  growth:{label:"Small-customer sales change", f:a=>`Small-customer collections change by <input data-k="pct" aria-label="Change in percent" type="number" style="width:6em" value="${esc(a.pct)}"> %`, d:{t:"growth",pct:10}},
+  once:{label:"One-off cash item", f:a=>`<input data-k="label" aria-label="Name" value="${esc(a.label)}" style="width:10em"> of <input data-k="amount" aria-label="Amount" type="number" step="1000" style="width:8em" value="${esc(a.amount)}"> on <input data-k="date" aria-label="Date" type="date" value="${esc(a.date)}">`, d:{t:"once",label:"New machine",amount:-2500000,date:"2027-02-08"}}
 };
 function renderScenarios() {
   const base = forecast(null);
   $("scnlist").innerHTML = S.scenarios.map((s,si) => { const F = forecast(s), r = F.rows, br = r.end.filter((v,i)=>!F.isAct[i]&&v<S.covenant).length, d = r.end[F.N-1]-base.rows.end[F.N-1];
     return `<div class="scn" data-s="${si}">
-    <div class="row" style="align-items:center;flex-wrap:nowrap"><span class="cdot" style="background:${SCN_COLORS[si%SCN_COLORS.length]}"></span><input data-f="name" value="${esc(s.name)}" style="flex:1;font-weight:600" aria-label="Scenario name"><button class="danger" data-act="del">Delete</button></div>
+    <div class="row" style="align-items:center;flex-wrap:nowrap"><span class="cdot" style="background:${SCN_COLORS[si%SCN_COLORS.length]}"></span><input data-f="name" value="${esc(s.name)}" style="flex:1;font-weight:600" aria-label="Scenario name"><button class="danger" data-act="del" aria-label="Delete scenario: ${esc(s.name)}">Delete</button></div>
     <label class="switch"><input type="checkbox" data-f="on" ${s.on?"checked":""}> Show on dashboard</label>
     <div class="res"><div><span>Lowest cash</span><b class="${r.end[F.low]<S.covenant?"bad":""}">${money(r.end[F.low],1)}</b></div><div><span>Weeks below</span><b class="${br?"bad":""}">${br}</b></div><div><span>Week 13 vs base</span><b class="${d<0?"bad":d>0?"good":""}">${d>0?"+":""}${money(d,1)}</b></div></div>
     ${s.adj.map((a,ai)=>`<div class="adj" data-a="${ai}"><span class="chip">${ADJ[a.t].label}</span>${ADJ[a.t].f(a)}<button class="danger" data-act="rm" aria-label="Remove change">Remove</button></div>`).join("")}
@@ -1080,7 +1081,7 @@ function renderCustomers() {
 function renderVariance() {
   const n = S.closed; const first = Math.max(0, n-4);
   const wks = []; for (let a=first;a<n;a++) wks.push(a);
-  const head = `<thead><tr><th>Line</th>${wks.map(a=>`<th colspan="3">Week of ${short(dn(S.start)+7*a)}</th>`).join("")}</tr><tr><th></th>${wks.map(()=>"<th>Forecast</th><th>Actual</th><th>Variance</th>").join("")}</tr></thead>`;
+  const head = `<thead><tr><th>Line</th>${wks.map(a=>`<th colspan="3">Week of ${short(dn(S.start)+7*a)}</th>`).join("")}</tr><tr><th><span class="vh">Line</span></th>${wks.map(()=>"<th>Forecast</th><th>Actual</th><th>Variance</th>").join("")}</tr></thead>`;
   let body = "";
   const tot = wks.map(()=>[0,0]);
   for (const [k,name] of LINES) {
@@ -1113,7 +1114,7 @@ const SETTINGS = [
 ];
 function renderSettings() {
   const f = k => { const d = SETTINGS.find(x=>x[0]===k); return `<label><span>${d[1]} ${d[3]?'<span class="chip guess">guess</span>':""}</span><input type="number" step="${d[2]}" data-s="${k}" value="${S[k]}"></label>` };
-  const g = (t, body) => `<div class="card sgroup" style="padding:20px"><h3>${t}</h3>${body}</div>`;
+  const g = (t, body) => `<div class="card sgroup" style="padding:20px"><h2>${t}</h2>${body}</div>`;
   $("sform").innerHTML =
     g("Company", `<label>Company name<input type="text" data-s="company" value="${esc(S.company||"")}"></label><label>Forecast start (Monday of week 1)<input type="date" data-s="start" value="${esc(S.start)}"></label>${f("beginCash")}`) +
     g("Minimum and bank limit", f("covenant")+f("facility")+f("drawn")+f("rate")) +
@@ -1200,13 +1201,13 @@ const PROVIDERS = [
    how:"Outstandings → Receivables → Export to Excel, then save as CSV. For bills you owe: Outstandings → Payables."},
   {id:"zoho", name:"Zoho Books", mark:"Z", color:"#d6336c", live:null,
    how:"Sales → Invoices → menu → Export Invoices (CSV). For bills: Purchases → Bills → Export."},
-  {id:"qbo", name:"QuickBooks Online", mark:"QB", color:"#0e9f8e", live:null,
+  {id:"qbo", name:"QuickBooks Online", mark:"QB", color:"#0a7366", live:null,
    how:"Reports → A/R Aging Detail → Export to CSV. For bills: A/P Aging Detail."},
-  {id:"xero", name:"Xero", mark:"X", color:"#3b82f6", live:null,
+  {id:"xero", name:"Xero", mark:"X", color:"#2563c9", live:null,
    how:"Reports → Aged Receivables Detail → Export → CSV. For bills: Aged Payables Detail."},
-  {id:"fresh", name:"FreshBooks", mark:"FB", color:"#5c7cfa", live:null,
+  {id:"fresh", name:"FreshBooks", mark:"FB", color:"#4a63e0", live:null,
    how:"Reports → Invoice Details or Accounts Aging → Export → CSV."},
-  {id:"sage", name:"Sage", mark:"S", color:"#00a651", live:null,
+  {id:"sage", name:"Sage", mark:"S", color:"#0b7a3e", live:null,
    how:"Reports → Aged Debtors / Aged Creditors → Export → CSV."},
   {id:"bank", name:"Bank or spreadsheet", mark:"B", color:"#5f6680", live:null, fileOnly:true,
    how:"Any CSV with a header row: invoices, bills or planned items."}
@@ -1215,7 +1216,7 @@ let pickFor = null;
 function renderConnections() {
   $("conns").innerHTML = PROVIDERS.map(p => { const st = S.sync?.[p.id];
     return `<div class="panel conn" data-p="${p.id}">
-      <div class="hd"><span class="mark" style="background:${p.color}">${p.mark}</span><h3>${p.name}</h3>
+      <div class="hd"><span class="mark" style="background:${p.color}">${p.mark}</span><h2>${p.name}</h2>
       <span class="st chip ${st?"ok":""}">${st ? (st.live?"Synced ":"Imported ") + esc(st.when) : "Not connected"}</span></div>
       ${st ? `<p>${esc(st.what)}</p>` : ""}
       <p>${p.how}</p>
@@ -1262,6 +1263,7 @@ $("theme").addEventListener("click", e => { const b = e.target.closest("button")
 
 /* ---------- events ---------- */
 $("charttab").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { chartMode = b.dataset.v; renderDashboard() } });
+$("skip").addEventListener("click", () => $("main").focus());
 $("undo").addEventListener("click", () => { if (!hist.length) return; S = JSON.parse(hist.pop()); persist(); render(); toast("Undone") });
 $("basis").addEventListener("click", e => { const b = e.target.closest("button"); if (b) change(()=>S.basis = b.dataset.v) });
 $("fscn").addEventListener("change", renderForecast);
